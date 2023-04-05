@@ -3,9 +3,9 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/Plants/app/src/main/res/layout/activity_home.xml" value="0.12630208333333334" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_home.xml" value="0.1" />
         <entry key="..\:/Plants/app/src/main/res/layout/activity_main.xml" value="0.2" />
-        <entry key="..\:/Plants/app/src/main/res/layout/activity_time_and_date.xml" value="0.136" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_time_and_date.xml" value="0.1" />
       </map>
     </option>
   </component>

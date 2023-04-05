@@ -14,7 +14,7 @@
         android:theme="@style/Theme.Plants"
         tools:targetApi="31">
         <activity
-            android:name=".TimeAndDateActivity"
+            android:name=".Activities.TimeAndDateActivity"
             android:exported="false" />
         <activity
             android:name=".Activities.MainActivity"
