@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Plants</string>
+    <string name="tvTime">Time and Date</string>
+    <string name="tvCrops">Crops</string>
+    <string name="tvIrrigation">Irrigation time</string>
+    <string name="tvInfo">Info</string>
+    <string name="tvMeasurements">Measurements</string>
+    <string name="tvSettings">Settings</string>
+    <string name="tvLogger">Data Logger</string>
+    <string name="tvScada">Scada</string>
+    <string name="btn_run">Run</string>
 </resources>
