@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Plants</string>
-    <string name="tvTime">Time and Date</string>
+    <string name="tvTimeAndDate">Time and Date</string>
     <string name="tvCrops">Crops</string>
     <string name="tvIrrigation">Irrigation time</string>
     <string name="tvInfo">Info</string>
@@ -9,4 +9,10 @@
     <string name="tvLogger">Data Logger</string>
     <string name="tvScada">Scada</string>
     <string name="btn_run">Run</string>
+    <string name="tv24Hour">24-Hour Time</string>
+    <string name="tvAuto">Set Automatically</string>
+    <string name="tvTimeZone">Time Zone</string>
+    <string name="tvZone">Zone</string>
+
+
 </resources>

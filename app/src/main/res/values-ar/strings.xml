@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Plants</string>
-    <string name="tvTime">التاريخ والوقت</string>
+    <string name="tvTimeAndDate">التاريخ والوقت</string>
     <string name="tvCrops">المحصول</string>
     <string name="tvIrrigation">توقيت الري</string>
     <string name="tvInfo">معلومات</string>
@@ -10,4 +10,10 @@
     <string name="tvLogger">سجل البيانات</string>
     <string name="tvScada">شبكة الري</string>
     <string name="btn_run">تشغيل</string>
+    <string name="tv24Hour">الوقت بتنسيق 24 ساعة</string>
+    <string name="tvAuto">الاعداد تلقائيا</string>
+    <string name="tvTimeZone">المنطقة الزمنية</string>
+    <string name="tvZone">المنطقة</string>
+
+
 </resources>
