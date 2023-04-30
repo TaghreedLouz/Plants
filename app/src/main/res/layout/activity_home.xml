@@ -235,14 +235,15 @@
             android:id="@+id/btn_run"
             android:layout_width="@dimen/_100sdp"
             android:layout_height="@dimen/_35sdp"
+            android:layout_gravity="start"
             android:layout_marginTop="@dimen/_20sdp"
             android:backgroundTint="#3F9342"
-            android:layout_gravity="start"
-            android:textSize="@dimen/_14ssp"
-            android:drawablePadding="@dimen/_2sdp"
             android:drawableStart="@android:drawable/ic_lock_power_off"
+            android:drawableEnd="@drawable/ic_arrow"
+            android:drawablePadding="@dimen/_2sdp"
+            android:text="@string/btn_run"
             android:textColor="@color/white"
-            android:text="@string/btn_run" />
+            android:textSize="@dimen/_14ssp" />
 
     </LinearLayout>
 </ScrollView>
