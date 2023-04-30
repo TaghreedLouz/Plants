@@ -2,7 +2,10 @@ package com.ucasti.plants.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.view.View;
 import android.widget.CompoundButton;
 
@@ -11,16 +14,52 @@ import com.ucasti.plants.databinding.ActivityTimeAndDateBinding;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class TimeAndDateActivity extends BaseActivity {
     ActivityTimeAndDateBinding binding;
+    SharedPreferences sp;
+    SharedPreferences.Editor editor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityTimeAndDateBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        sp = getSharedPreferences("settingShared", MODE_PRIVATE);
+        editor = sp.edit();
+
+        if (sp.getBoolean("Automatically", false)) {
+            binding.swAuto.setChecked(true);
+            binding.tvTime.setEnabled(false);
+            binding.tvDate.setEnabled(false);
+            binding.tvTime.setTextColor(Color.parseColor("#959595"));
+            binding.tvDate.setTextColor(Color.parseColor("#959595"));
+        } else {
+            binding.tvDate.setTextColor(Color.BLACK);
+            binding.tvTime.setTextColor(Color.BLACK);
+            binding.swAuto.setChecked(false);
+            binding.tvTime.setEnabled(true);
+            binding.tvDate.setEnabled(true);
+        }
+        if (sp.getBoolean("24Hour", false)) {
+            binding.sw24Hour.setChecked(true);
+        } else {
+            binding.sw24Hour.setChecked(false);
+        }
+        String time = sp.getString("time", null);
+        String date = sp.getString("date", null);
+        if (time != null) {
+            binding.tvTime.setText(time);
+        }
+        if (date != null) {
+            binding.tvDate.setText(date);
+        }
         binding.tvDate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -30,7 +69,10 @@ public class TimeAndDateActivity extends BaseActivity {
                         new DatePickerDialog.OnDateSetListener() {
                             @Override
                             public void onDateSet(DatePickerDialog view, int year, int monthOfYear, int dayOfMonth) {
-                                binding.tvDate.setText(dayOfMonth + "/" + (monthOfYear + 1) + "/" + year);
+                                String date = dayOfMonth + "/" + (monthOfYear + 1) + "/" + year;
+                                binding.tvDate.setText(date);
+                                editor.putString("date", date);
+                                editor.apply();
                             }
                         },
                         now.get(Calendar.YEAR), // Initial year selection
@@ -49,12 +91,28 @@ public class TimeAndDateActivity extends BaseActivity {
                         new TimePickerDialog.OnTimeSetListener() {
                             @Override
                             public void onTimeSet(TimePickerDialog view, int hourOfDay, int minute, int second) {
-                                binding.tvTime.setText(hourOfDay + ":" + minute);
+                                String amPm;
+
+                                if (hourOfDay >= 12) {
+                                    amPm = "مساءً";
+                                } else {
+                                    amPm = "صباحًا";
+                                }
+                                // Convert the hour of day to 12-hour format
+                                int hour = hourOfDay % 12;
+                                if (hour == 0) {
+                                    hour = 12;
+                                }
+                                String time = String.format(Locale.getDefault(), "%02d:%02d %s", hour, minute, amPm);
+//                                String time = hourOfDay + ":" + minute +amPm ;
+                                binding.tvTime.setText(time);
+                                editor.putString("time", time);
+                                editor.apply();
                             }
                         },
                         now.get(Calendar.HOUR_OF_DAY), // Initial year selection
                         now.get(Calendar.MINUTE),
-                        true
+                        false
                 );
                 timePickerDialog.show(getSupportFragmentManager(), "timePickerDialog");
             }
@@ -62,14 +120,66 @@ public class TimeAndDateActivity extends BaseActivity {
         binding.swAuto.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
-                if (!isChecked){
-                    binding.layoutTime.setVisibility(View.GONE);
-                    binding.line2.setVisibility(View.GONE);
+                if (!isChecked) {
                     binding.layoutZone.setEnabled(false);
-                }else{
-                    binding.layoutTime.setVisibility(View.VISIBLE);
-                    binding.line2.setVisibility(View.VISIBLE);
+                    binding.tvTime.setEnabled(true);
+                    binding.tvDate.setEnabled(true);
+                    binding.tvDate.setTextColor(Color.BLACK);
+                    binding.tvTime.setTextColor(Color.BLACK);
+                    editor.putBoolean("Automatically", false);
+                    editor.apply();
+                } else {
                     binding.layoutZone.setEnabled(true);
+                    binding.tvTime.setEnabled(false);
+                    binding.tvDate.setEnabled(false);
+                    binding.tvDate.setTextColor(Color.parseColor("#959595"));
+                    binding.tvTime.setTextColor(Color.parseColor("#959595"));
+                    editor.putBoolean("Automatically", true);
+                    editor.apply();
+                }
+            }
+        });
+        binding.sw24Hour.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
+                if (isChecked) {
+                    editor.putBoolean("24Hour", true);
+                    editor.apply();
+                    SimpleDateFormat twelveHourFormat = new SimpleDateFormat("hh:mm");
+                    SimpleDateFormat twentyFourHourFormat = new SimpleDateFormat("HH:mm");
+//                    String twelveHourTime = sp.getString("time", null); // وقت محدد بتنسيق 12 ساعة
+
+//                    Date date = null; // تحليل الوقت المحدد
+//                    try {
+//                        date = twelveHourFormat.parse(twelveHourTime);
+//                    } catch (ParseException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                    String twentyFourHourTime = twentyFourHourFormat.format(date); // تحويل الوقت إلى التنسيق الزمني للـ 24 ساعة
+//                    binding.tvTime.setText(twentyFourHourTime);
+
+//                    String time = sp.getString("time", null);
+////                    SimpleDateFormat format = new SimpleDateFormat("HH:mm");
+//                    SimpleDateFormat twentyFourHourFormat = new SimpleDateFormat("HH:mm");
+//
+//                    Date d;
+//
+//                    try {
+//                        d = twentyFourHourFormat.parse(time);
+//                    } catch (ParseException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                    String  f = twentyFourHourFormat.format(d);
+//                    String arwa;
+//                    if (f.equals(time)){
+//                        arwa = f +"AM";
+//                    }else {
+//                        arwa = f +"pm";
+//                    }
+//                    binding.tvTime.setText(arwa);
+                } else {
+                    editor.putBoolean("24Hour", false);
+                    editor.apply();
                 }
             }
         });
