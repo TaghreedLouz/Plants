@@ -13,6 +13,34 @@
     <string name="tvAuto">Set Automatically</string>
     <string name="tvTimeZone">Time Zone</string>
     <string name="tvZone">Zone</string>
+    <string name="add_irrigation_program">Add Irrigation Program</string>
+    <string name="program_name">Program Name</string>
+    <string name="start_irrigation_at">Start Irrigation at</string>
+    <string name="dd_mm_yy">dd/mm/yy</string>
+    <string name="end_irrigation_at">End Irrigation at</string>
+    <string name="number_of_day">Number Of Day</string>
+    <string name="every">Every</string>
+    <string name="hh_mm_ss">hh:mm:ss</string>
+    <string name="next">Next</string>
+    <string name="quantity_of_water">Quantity of water</string>
+    <string name="ph">PH</string>
+    <string name="tc">TC</string>
+    <string name="quantity_of_fertilizer">Quantity of fertilizer</string>
+    <string name="fertilizer_type">Fertilizer type</string>
+    <string name="liter">liter</string>
+
+
+    <string-array name="every">
+        <item>"every days"</item>
+        <item>"every two days"</item>
+        <item>"connect with electricity"</item>
+    </string-array>
+
+    <string-array name="fertilizer_type">
+        <item>"Nitrogen"</item>
+        <item>"phosphorous"</item>
+    </string-array>
+
 
 
 </resources>

@@ -3,9 +3,16 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/Plants/app/src/main/res/layout/activity_home.xml" value="0.1" />
+        <entry key="..\:/Plants/app/src/main/res/drawable-v24/editText_bg.xml" value="0.2595" />
+        <entry key="..\:/Plants/app/src/main/res/drawable-v24/edit_text_bg.xml" value="0.2595" />
+        <entry key="..\:/Plants/app/src/main/res/drawable/ic_date.xml" value="0.124" />
+        <entry key="..\:/Plants/app/src/main/res/drawable/ic_next.xml" value="0.2595" />
+        <entry key="..\:/Plants/app/src/main/res/drawable/ic_timer.xml" value="0.2595" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_add_irrigation_programe.xml" value="0.17604166666666668" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_add_next_irrigation_programe.xml" value="0.128" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_home.xml" value="0.4" />
         <entry key="..\:/Plants/app/src/main/res/layout/activity_main.xml" value="0.2" />
-        <entry key="..\:/Plants/app/src/main/res/layout/activity_time_and_date.xml" value="0.1" />
+        <entry key="..\:/Plants/app/src/main/res/layout/activity_time_and_date.xml" value="0.264" />
       </map>
     </option>
   </component>
