@@ -14,8 +14,34 @@
     <string name="tvAuto">الاعداد تلقائيا</string>
     <string name="tvTimeZone">المنطقة الزمنية</string>
     <string name="tvZone">المنطقة</string>
+    <string name="add_irrigation_program">اضافة برنامج للري</string>
+    <string name="program_name">اسم البرنامج</string>
+    <string name="start_irrigation_at">بداية توقيت الري</string>
+    <string name="dd_mm_yy">يوم/شهر/سنة</string>
+    <string name="end_irrigation_at">نهاية توقيت الري</string>
+    <string name="number_of_day">عدد الايام</string>
+    <string name="every">كل</string>
+    <string name="hh_mm_ss">ساعة:دقيقة:ثانية</string>
+    <string name="next">التالي</string>
+    <string name="quantity_of_water">كمية المياه</string>
+    <string name="ph">درجة الحموضة</string>
+    <string name="tc">درجة الملوحة</string>
+    <string name="quantity_of_fertilizer">كمية السماد</string>
+    <string name="fertilizer_type">نوع السماد</string>
+    <string name="liter">لتر</string>
+
     <string name="am">ص</string>
     <string name="Pm">م</string>
 
+    <string-array name="every">
+        <item>"كل يوم"</item>
+        <item>"كل يومين"</item>
+        <item>"حسب توقيت الكهرباء"</item>
+    </string-array>
+
+    <string-array name="fertilizer_type">
+        <item>"نيتروجين"</item>
+        <item>"الفوسفور"</item>
+    </string-array>
 
 </resources>
