@@ -14,6 +14,10 @@
     <string name="tvAuto">الاعداد تلقائيا</string>
     <string name="tvTimeZone">المنطقة الزمنية</string>
     <string name="tvZone">المنطقة</string>
+
+    <string name="am">ص</string>
+    <string name="Pm">م</string>
+
     <string name="add_irrigation_program">اضافة برنامج للري</string>
     <string name="program_name">اسم البرنامج</string>
     <string name="start_irrigation_at">بداية توقيت الري</string>
@@ -29,6 +33,7 @@
     <string name="quantity_of_fertilizer">كمية السماد</string>
     <string name="fertilizer_type">نوع السماد</string>
     <string name="liter">لتر</string>
+
 
 
     <string-array name="every">

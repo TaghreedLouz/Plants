@@ -23,6 +23,12 @@ ActivityHomeBinding binding;
                 startActivity(new Intent(getBaseContext(),TimeAndDateActivity.class));
             }
         });
+        binding.layIrrigationTime.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(),IrrigationTimeActivity.class));
+            }
+        });
 
     }
 }

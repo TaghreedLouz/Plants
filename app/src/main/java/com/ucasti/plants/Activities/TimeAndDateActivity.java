@@ -2,13 +2,17 @@ package com.ucasti.plants.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.provider.ContactsContract;
+import android.util.Log;
 import android.view.View;
 import android.widget.CompoundButton;
 
+import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.databinding.ActivityTimeAndDateBinding;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
@@ -33,6 +37,9 @@ public class TimeAndDateActivity extends BaseActivity {
 
         sp = getSharedPreferences("settingShared", MODE_PRIVATE);
         editor = sp.edit();
+        Context context = getApplicationContext();
+        Resources resources = context.getResources();
+
 
         if (sp.getBoolean("Automatically", false)) {
             binding.swAuto.setChecked(true);
@@ -47,6 +54,7 @@ public class TimeAndDateActivity extends BaseActivity {
             binding.tvTime.setEnabled(true);
             binding.tvDate.setEnabled(true);
         }
+
         if (sp.getBoolean("24Hour", false)) {
             binding.sw24Hour.setChecked(true);
         } else {
@@ -94,17 +102,31 @@ public class TimeAndDateActivity extends BaseActivity {
                                 String amPm;
 
                                 if (hourOfDay >= 12) {
-                                    amPm = "مساءً";
+//                                    amPm = R.string.;
+                                    String text = resources.getString(R.string.Pm);
+                                    amPm = text;
                                 } else {
-                                    amPm = "صباحًا";
+//                                    amPm = "صباحًا";
+                                    String text = resources.getString(R.string.am);
+                                    amPm = text;
                                 }
                                 // Convert the hour of day to 12-hour format
-                                int hour = hourOfDay % 12;
-                                if (hour == 0) {
-                                    hour = 12;
-                                }
-                                String time = String.format(Locale.getDefault(), "%02d:%02d %s", hour, minute, amPm);
-//                                String time = hourOfDay + ":" + minute +amPm ;
+//                                int hour = hourOfDay % 12;
+//                                if (hour == 0) {
+//                                    hour = 12;
+//                                }
+
+//                                Calendar calendar = Calendar.getInstance();
+//                                calendar.set(Calendar.HOUR_OF_DAY,hourOfDay);
+//                                calendar.set(Calendar.MINUTE,minute);
+//                                calendar.set(Calendar.SECOND,second);
+//
+//                                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm",Locale.ENGLISH);
+//                                String datein24=simpleDateFormat.format(calendar.getTime());
+//                                Log.d("simpleDateFormat",datein24);
+
+//                                String time = String.format(Locale.getDefault(), "%02d:%02d %s", hour, minute, amPm);
+                                String time = hourOfDay + ":" + minute+" " +amPm ;
                                 binding.tvTime.setText(time);
                                 editor.putString("time", time);
                                 editor.apply();
