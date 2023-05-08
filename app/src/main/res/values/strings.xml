@@ -13,6 +13,8 @@
     <string name="tvAuto">Set Automatically</string>
     <string name="tvTimeZone">Time Zone</string>
     <string name="tvZone">Zone</string>
+    <string name="am">am</string>
+    <string name="Pm">Pm</string>
 
 
 </resources>

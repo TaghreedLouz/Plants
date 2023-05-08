@@ -74,6 +74,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layIrrigationTime"
                 android:layout_width="@dimen/_90sdp"
                 android:layout_height="@dimen/_100sdp"
                 android:gravity="center"

@@ -14,6 +14,8 @@
     <string name="tvAuto">الاعداد تلقائيا</string>
     <string name="tvTimeZone">المنطقة الزمنية</string>
     <string name="tvZone">المنطقة</string>
+    <string name="am">ص</string>
+    <string name="Pm">م</string>
 
 
 </resources>
