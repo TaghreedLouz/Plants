@@ -9,14 +9,13 @@ import com.ucasti.plants.databinding.ActivityAddIrrigationProgrameBinding;
 import com.ucasti.plants.databinding.ActivityAddNextIrrigationProgrameBinding;
 
 public class AddNextIrrigationProgramActivity extends BaseActivity {
-
-ActivityAddNextIrrigationProgrameBinding binding;
-
+    ActivityAddNextIrrigationProgrameBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityAddNextIrrigationProgrameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
     }
 }

@@ -214,7 +214,7 @@
                 android:textSize="@dimen/_15sdp" />
 
             <Spinner
-                android:id="@+id/spinner2"
+                android:id="@+id/spIrrigationCycle"
                 android:layout_width="@dimen/_280sdp"
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"

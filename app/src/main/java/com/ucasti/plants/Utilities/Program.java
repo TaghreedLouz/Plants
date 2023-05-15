@@ -3,6 +3,8 @@ package com.ucasti.plants.Utilities;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.util.List;
+
 @Entity
 public class Program {
     @PrimaryKey(autoGenerate = true)
@@ -16,15 +18,14 @@ public class Program {
     String quantityOfFertilizer;
     String ph;
     String ec;
-    String fertilizerType;
+    List<Fertilizer> fertilizerType;
 
     public Program(String name) {
         this.name = name;
     }
 
-    public Program(int programId, String name, String startIrrigationAt, String endIrrigationAt, String numberOfDay, String irrigationCycle, String quantityOfWater,
-                   String quantityOfFertilizer, String ph, String ec, String fertilizerType) {
-        this.programId = programId;
+    public Program(String name, String startIrrigationAt, String endIrrigationAt, String numberOfDay, String irrigationCycle, String quantityOfWater,
+                   String quantityOfFertilizer, String ph, String ec, List<Fertilizer> fertilizerType) {
         this.name = name;
         this.startIrrigationAt = startIrrigationAt;
         this.endIrrigationAt = endIrrigationAt;
@@ -114,11 +115,11 @@ public class Program {
         this.ec = ec;
     }
 
-    public String getFertilizerType() {
+    public List<Fertilizer> getFertilizerType() {
         return fertilizerType;
     }
 
-    public void setFertilizerType(String fertilizerType) {
+    public void setFertilizerType(List<Fertilizer> fertilizerType) {
         this.fertilizerType = fertilizerType;
     }
 }
