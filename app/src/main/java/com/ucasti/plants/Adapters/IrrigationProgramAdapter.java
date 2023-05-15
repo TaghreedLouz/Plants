@@ -10,10 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ucasti.plants.Listeneres.ProgramListener;
-import com.ucasti.plants.Utilities.Program;
+import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.databinding.ItemIrrigationProgramBinding;
 
-import java.lang.reflect.Array;
 import java.util.List;
 
 public class IrrigationProgramAdapter extends RecyclerView.Adapter<IrrigationProgramAdapter.IrrigationProgramHolder> {
