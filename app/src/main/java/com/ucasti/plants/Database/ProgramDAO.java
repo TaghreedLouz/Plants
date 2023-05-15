@@ -1,4 +1,4 @@
-package com.ucasti.plants.Utilities;
+package com.ucasti.plants.Database;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;

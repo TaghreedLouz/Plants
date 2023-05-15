@@ -32,6 +32,7 @@
 
     <string name="am">ص</string>
     <string name="Pm">م</string>
+    <string name="save">حفظ</string>
 
     <string-array name="every">
         <item>"كل يوم"</item>

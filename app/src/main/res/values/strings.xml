@@ -44,7 +44,8 @@
 =========
     <string name="am">am</string>
     <string name="Pm">Pm</string>
->>>>>>>>> Temporary merge branch 2
+    <string name="save">Save</string>
+    >>>>>>>>> Temporary merge branch 2
 
 
 </resources>

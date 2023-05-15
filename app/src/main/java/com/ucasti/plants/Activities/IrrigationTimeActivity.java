@@ -3,12 +3,14 @@ package com.ucasti.plants.Activities;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import com.ucasti.plants.Adapters.IrrigationProgramAdapter;
 import com.ucasti.plants.Listeneres.ProgramListener;
 import com.ucasti.plants.Utilities.BaseActivity;
-import com.ucasti.plants.Utilities.Program;
+import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.databinding.ActivityIrrigationTimeBinding;
 
 import java.util.ArrayList;
@@ -41,5 +43,12 @@ public class IrrigationTimeActivity extends BaseActivity {
         });
         binding.rc.setAdapter(adapter);
         binding.rc.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
+
+        binding.btnAddProgram.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(),AddIrrigationProgramActivity.class));
+            }
+        });
     }
 }

@@ -1,14 +1,10 @@
 package com.ucasti.plants.Activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.provider.ContactsContract;
-import android.util.Log;
 import android.view.View;
 import android.widget.CompoundButton;
 
@@ -18,11 +14,8 @@ import com.ucasti.plants.databinding.ActivityTimeAndDateBinding;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Date;
-import java.util.Locale;
 
 public class TimeAndDateActivity extends BaseActivity {
     ActivityTimeAndDateBinding binding;

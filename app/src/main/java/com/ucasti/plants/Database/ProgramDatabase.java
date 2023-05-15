@@ -1,4 +1,4 @@
-package com.ucasti.plants.Utilities;
+package com.ucasti.plants.Database;
 
 import android.content.Context;
 
@@ -9,10 +9,11 @@ import androidx.room.RoomDatabase;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {Program.class}, version = 1, exportSchema = false)
+@Database(entities = {Program.class,Fertilizer.class}, version = 1, exportSchema = false)
 public abstract class ProgramDatabase extends RoomDatabase {
 
     public abstract ProgramDAO programDAO();
+    public abstract FertilizerDAO fertilizerDAO();
 
     private static volatile ProgramDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = 4;

@@ -10,18 +10,17 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ucasti.plants.Listeneres.ProgramListener;
-import com.ucasti.plants.Utilities.Program;
+import com.ucasti.plants.Database.Fertilizer;
 import com.ucasti.plants.databinding.ItemFertilizerBinding;
-import com.ucasti.plants.databinding.ItemIrrigationProgramBinding;
 
 import java.util.List;
 
 public class FertilizerAdapter extends RecyclerView.Adapter<FertilizerAdapter.FertilizerHolder> {
 
-    List<Program> fertilizerList;
+    List<Fertilizer> fertilizerList;
     ProgramListener listener;
 
-    public FertilizerAdapter(List<Program> fertilizerList, ProgramListener listener) {
+    public FertilizerAdapter(List<Fertilizer> fertilizerList, ProgramListener listener) {
         this.fertilizerList = fertilizerList;
         this.listener = listener;
     }
@@ -39,7 +38,7 @@ public class FertilizerAdapter extends RecyclerView.Adapter<FertilizerAdapter.Fe
         int pos = position;
         if (fertilizerList.size() != 0 && fertilizerList != null) {
             holder.tvFertilizerType.setText(fertilizerList.get(pos).getName());
-            holder.tvFertilizerTypeQuantity.setText(fertilizerList.get(pos).getName());
+            holder.tvFertilizerTypeQuantity.setText(fertilizerList.get(pos).getQuantity());
             holder.imgDelete.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {

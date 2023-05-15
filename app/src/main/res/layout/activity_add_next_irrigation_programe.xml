@@ -13,13 +13,13 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvActivityTitle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginBottom="@dimen/_20sdp"
             android:text="@string/add_irrigation_program"
             android:textColor="@color/black"
@@ -50,8 +50,8 @@
                 android:layout_width="@dimen/_280sdp"
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"
-                android:hint="@string/liter"
                 android:background="@drawable/edit_text_bg"
+                android:hint="@string/liter"
                 android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
@@ -83,8 +83,8 @@
                 android:layout_width="@dimen/_280sdp"
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"
-                android:hint="@string/liter"
                 android:background="@drawable/edit_text_bg"
+                android:hint="@string/liter"
                 android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
@@ -150,8 +150,8 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/edit_text_bg"
-                android:inputType="number"
                 android:hint="@string/liter"
+                android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
                 tools:ignore="SpeakableTextPresentCheck" />
@@ -159,67 +159,72 @@
         </LinearLayout>
 
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:gravity="start|center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_5sdp"
+            android:paddingStart="@dimen/_20sdp"
+            android:paddingEnd="@dimen/_20sdp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_45sdp"
-                android:layout_marginBottom="@dimen/_6sdp"
-                android:gravity="start|center"
-                android:orientation="horizontal"
-                android:padding="@dimen/_5sdp"
-                android:paddingStart="@dimen/_20sdp"
-                android:paddingEnd="@dimen/_20sdp">
+            <TextView
+                android:id="@+id/tvFertilizerType"
+                android:layout_width="@dimen/_140sdp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="@string/fertilizer_type"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_15sdp" />
 
-                <TextView
-                    android:id="@+id/tvFertilizerType"
-                    android:layout_width="@dimen/_140sdp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:text="@string/fertilizer_type"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_15sdp" />
-
-                <Spinner
-                    android:id="@+id/spFertilizerType"
-                    android:layout_width="@dimen/_117sdp"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical"
-                    android:textSize="@dimen/_12ssp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:entries="@array/fertilizer_type"
-                    android:background="@drawable/edit_text_bg"/>
+            <Spinner
+                android:id="@+id/spFertilizerType"
+                android:layout_width="@dimen/_117sdp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@drawable/edit_text_bg"
+                android:entries="@array/fertilizer_type"
+                android:textSize="@dimen/_12ssp" />
 
 
-                <EditText
-                    android:id="@+id/etFertilizerTypeQuantity"
-                    android:layout_width="@dimen/_117sdp"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical"
-                    android:background="@drawable/edit_text_bg"
-                    android:inputType="number"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:hint="@string/liter"
-                    android:padding="@dimen/_6sdp"
-                    android:textSize="@dimen/_12ssp"
-                    tools:ignore="SpeakableTextPresentCheck" />
+            <EditText
+                android:id="@+id/etFertilizerTypeQuantity"
+                android:layout_width="@dimen/_117sdp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@drawable/edit_text_bg"
+                android:hint="@string/liter"
+                android:inputType="number"
+                android:padding="@dimen/_6sdp"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="SpeakableTextPresentCheck" />
 
-                <ImageView
-                    android:id="@+id/imageView3"
-                    android:layout_width="@dimen/_30sdp"
-                    android:layout_height="@dimen/_30sdp"
-                    android:src="@drawable/img_add" />
+            <ImageView
+                android:id="@+id/imgAddFertilizer"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:src="@drawable/img_add" />
 
-            </LinearLayout>
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvFertilizer"
             android:layout_width="match_parent"
-            android:padding="@dimen/_20sdp"
-            android:paddingStart="@dimen/_140sdp"
             android:layout_height="match_parent"
-            tools:listitem="@layout/item_fertilizer"
-            />
+            android:paddingStart="@dimen/_155sdp" />
 
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_gravity="end"
+            android:backgroundTint="#3F9342"
+            android:text="@string/save"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14ssp" />
 
     </LinearLayout>
 </ScrollView>

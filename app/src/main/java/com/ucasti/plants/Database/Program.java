@@ -1,41 +1,48 @@
-package com.ucasti.plants.Utilities;
+package com.ucasti.plants.Database;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-
-import java.util.List;
 
 @Entity
 public class Program {
     @PrimaryKey(autoGenerate = true)
     int programId;
     String name;
-    String startIrrigationAt;
-    String endIrrigationAt;
+    String startIrrigation;
+
+    String startIrrigationTime;
+
+    String endIrrigation;
+
+    String endIrrigationTime;
     String numberOfDay;
     String irrigationCycle;
     String quantityOfWater;
     String quantityOfFertilizer;
     String ph;
     String ec;
-    List<Fertilizer> fertilizerType;
+
+    public Program() {
+    }
 
     public Program(String name) {
         this.name = name;
     }
 
-    public Program(String name, String startIrrigationAt, String endIrrigationAt, String numberOfDay, String irrigationCycle, String quantityOfWater,
-                   String quantityOfFertilizer, String ph, String ec, List<Fertilizer> fertilizerType) {
+    public Program(String name, String startIrrigation, String startIrrigationTime, String endIrrigation,
+                   String endIrrigationTime, String numberOfDay, String irrigationCycle,
+                   String quantityOfWater, String quantityOfFertilizer, String ph, String ec) {
         this.name = name;
-        this.startIrrigationAt = startIrrigationAt;
-        this.endIrrigationAt = endIrrigationAt;
+        this.startIrrigation = startIrrigation;
+        this.startIrrigationTime = startIrrigationTime;
+        this.endIrrigation = endIrrigation;
+        this.endIrrigationTime = endIrrigationTime;
         this.numberOfDay = numberOfDay;
         this.irrigationCycle = irrigationCycle;
         this.quantityOfWater = quantityOfWater;
         this.quantityOfFertilizer = quantityOfFertilizer;
         this.ph = ph;
         this.ec = ec;
-        this.fertilizerType = fertilizerType;
     }
 
     public String getName() {
@@ -50,21 +57,36 @@ public class Program {
         return programId;
     }
 
-
-    public String getStartIrrigationAt() {
-        return startIrrigationAt;
+    public String getStartIrrigation() {
+        return startIrrigation;
     }
 
-    public void setStartIrrigationAt(String startIrrigationAt) {
-        this.startIrrigationAt = startIrrigationAt;
+    public void setStartIrrigation(String startIrrigation) {
+        this.startIrrigation = startIrrigation;
     }
 
-    public String getEndIrrigationAt() {
-        return endIrrigationAt;
+    public String getStartIrrigationTime() {
+        return startIrrigationTime;
     }
 
-    public void setEndIrrigationAt(String endIrrigationAt) {
-        this.endIrrigationAt = endIrrigationAt;
+    public void setStartIrrigationTime(String startIrrigationTime) {
+        this.startIrrigationTime = startIrrigationTime;
+    }
+
+    public String getEndIrrigation() {
+        return endIrrigation;
+    }
+
+    public void setEndIrrigation(String endIrrigation) {
+        this.endIrrigation = endIrrigation;
+    }
+
+    public String getEndIrrigationTime() {
+        return endIrrigationTime;
+    }
+
+    public void setEndIrrigationTime(String endIrrigationTime) {
+        this.endIrrigationTime = endIrrigationTime;
     }
 
     public String getNumberOfDay() {
@@ -115,11 +137,4 @@ public class Program {
         this.ec = ec;
     }
 
-    public List<Fertilizer> getFertilizerType() {
-        return fertilizerType;
-    }
-
-    public void setFertilizerType(List<Fertilizer> fertilizerType) {
-        this.fertilizerType = fertilizerType;
-    }
 }
