@@ -64,11 +64,11 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
             public void onClick(View view) {
                 Intent intent = getIntent();
                 Program program = new Program(intent.getStringExtra("programName"),
-                        intent.getStringExtra("startIrrigation"),intent.getStringExtra("startIrrigationTime"),
-                        intent.getStringExtra("endIrrigation"),intent.getStringExtra("endIrrigationTime"),
-                        intent.getStringExtra("numOfDay"),intent.getStringExtra("irrigationCycle"),
-                        binding.etAmountOfWater.getText().toString().trim(),binding.etQuantityOfFertilizer.getText().toString().trim(),
-                        binding.etPH.getText().toString().trim(),binding.etTC.getText().toString().trim());
+                        intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
+                        intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
+                        intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
+                        binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
+                        binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
                 addProgram(program);
                 Fertilizer fertilizer = new Fertilizer();
                 addFertilizer(fertilizer);

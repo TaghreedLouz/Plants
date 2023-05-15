@@ -18,6 +18,12 @@
             android:exported="false" />
         <activity
             android:name=".Activities.AddIrrigationProgramActivity"
+            android:exported="true"></activity>
+        <activity
+            android:name=".Activities.TimeAndDateActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -26,13 +32,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Activities.TimeAndDateActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Activities.MainActivity"
-            android:exported="true"></activity>
-        <activity
             android:name=".Activities.HomeActivity"
+            android:exported="true" />
+        <activity
+            android:name=".Activities.IrrigationTimeActivity"
             android:exported="true" />
     </application>
 
