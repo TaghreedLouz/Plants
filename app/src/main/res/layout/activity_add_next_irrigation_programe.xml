@@ -52,7 +52,7 @@
                 android:layout_gravity="center_vertical"
                 android:hint="@string/liter"
                 android:background="@drawable/edit_text_bg"
-                android:inputType="textPersonName"
+                android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
                 tools:ignore="SpeakableTextPresentCheck" />
@@ -85,7 +85,7 @@
                 android:layout_gravity="center_vertical"
                 android:hint="@string/liter"
                 android:background="@drawable/edit_text_bg"
-                android:inputType="textPersonName"
+                android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
                 tools:ignore="SpeakableTextPresentCheck" />
@@ -118,7 +118,7 @@
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/edit_text_bg"
                 android:hint="@string/liter"
-                android:inputType="textPersonName"
+                android:inputType="number"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
                 tools:ignore="SpeakableTextPresentCheck" />
@@ -150,7 +150,7 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/edit_text_bg"
-                android:inputType="textPersonName"
+                android:inputType="number"
                 android:hint="@string/liter"
                 android:padding="@dimen/_6sdp"
                 android:textSize="@dimen/_12ssp"
@@ -196,7 +196,7 @@
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
                     android:background="@drawable/edit_text_bg"
-                    android:inputType="textPersonName"
+                    android:inputType="number"
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:hint="@string/liter"
                     android:padding="@dimen/_6sdp"
@@ -215,7 +215,10 @@
             android:id="@+id/rvFertilizer"
             android:layout_width="match_parent"
             android:padding="@dimen/_20sdp"
-            android:layout_height="match_parent" />
+            android:paddingStart="@dimen/_140sdp"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_fertilizer"
+            />
 
 
     </LinearLayout>
