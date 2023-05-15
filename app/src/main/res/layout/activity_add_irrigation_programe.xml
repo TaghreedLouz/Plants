@@ -85,7 +85,7 @@
                 android:background="@drawable/edit_text_bg"
                 android:inputType="textPersonName"
                 android:padding="@dimen/_6sdp"
-                android:enabled="false"
+                android:editable="false"
                 android:layout_marginEnd="@dimen/_10sdp"
                 android:hint="@string/dd_mm_yy"
                 android:textSize="@dimen/_12ssp"
@@ -101,7 +101,7 @@
                 android:background="@drawable/edit_text_bg"
                 android:inputType="textPersonName"
                 android:padding="@dimen/_6sdp"
-                android:enabled="false"
+                android:editable="false"
                 android:hint="@string/hh_mm_ss"
                 android:textSize="@dimen/_12ssp"
                 android:textColorHint="#D3D3D3"
@@ -137,7 +137,7 @@
                 android:background="@drawable/edit_text_bg"
                 android:inputType="textPersonName"
                 android:padding="@dimen/_6sdp"
-                android:enabled="false"
+                android:editable="false"
                 android:layout_marginEnd="@dimen/_10sdp"
                 android:hint="@string/dd_mm_yy"
                 android:textSize="@dimen/_12ssp"
@@ -153,7 +153,7 @@
                 android:background="@drawable/edit_text_bg"
                 android:inputType="textPersonName"
                 android:padding="@dimen/_6sdp"
-                android:enabled="false"
+                android:editable="false"
                 android:hint="@string/hh_mm_ss"
                 android:textSize="@dimen/_12ssp"
                 android:textColorHint="#D3D3D3"
@@ -205,12 +205,12 @@
             android:paddingEnd="@dimen/_20sdp">
 
             <TextView
-                android:id="@+id/tvEvery"
+                android:id="@+id/tvIrrigationCycle"
                 android:layout_width="@dimen/_140sdp"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
                 android:layout_gravity="center_vertical"
-                android:text="@string/every"
+                android:text="@string/tvIrrigationCycle"
                 android:textSize="@dimen/_15sdp" />
 
             <Spinner

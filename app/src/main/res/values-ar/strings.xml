@@ -20,7 +20,7 @@
     <string name="dd_mm_yy">يوم/شهر/سنة</string>
     <string name="end_irrigation_at">نهاية توقيت الري</string>
     <string name="number_of_day">عدد الايام</string>
-    <string name="every">كل</string>
+    <string name="tvIrrigationCycle">دورة الري</string>
     <string name="hh_mm_ss">ساعة:دقيقة:ثانية</string>
     <string name="next">التالي</string>
     <string name="quantity_of_water">كمية المياه</string>
