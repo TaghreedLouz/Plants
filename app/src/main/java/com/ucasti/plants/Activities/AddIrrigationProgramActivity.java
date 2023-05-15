@@ -31,9 +31,26 @@ public class AddIrrigationProgramActivity extends BaseActivity {
         binding.tvNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class));
+                String programName = binding.etProgramName.getText().toString().trim();
+                String startIrrigation = binding.etStartIrrigation.getText().toString().trim();
+                String startIrrigationTime = binding.etStartIrrigationTime.getText().toString().trim();
+                String endIrrigation = binding.etEndIrrigation.getText().toString().trim();
+                String endIrrigationTime = binding.etEndIrrigationTime.getText().toString().trim();
+                String numOfDay = binding.etNumOfDay.getText().toString().trim();
+                String irrigationCycle = binding.spIrrigationCycle.getSelectedItem().toString();
+
+                Intent intent = new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class);
+                intent.putExtra("programName",programName);
+                intent.putExtra("startIrrigation",startIrrigation);
+                intent.putExtra("startIrrigationTime",startIrrigationTime);
+                intent.putExtra("endIrrigation",endIrrigation);
+                intent.putExtra("endIrrigationTime",endIrrigationTime);
+                intent.putExtra("numOfDay",numOfDay);
+                intent.putExtra("irrigationCycle",irrigationCycle);
+                startActivity(intent);
             }
         });
+
         binding.etEndIrrigation.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
