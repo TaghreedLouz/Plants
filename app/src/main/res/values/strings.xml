@@ -13,8 +13,6 @@
     <string name="tvAuto">Set Automatically</string>
     <string name="tvTimeZone">Time Zone</string>
     <string name="tvZone">Zone</string>
-    <string name="am">am</string>
-    <string name="Pm">Pm</string>
     <string name="add_irrigation_program">Add Irrigation Program</string>
     <string name="program_name">Program Name</string>
     <string name="start_irrigation_at">Start Irrigation at</string>
@@ -43,6 +41,10 @@
         <item>"phosphorous"</item>
     </string-array>
 
+=========
+    <string name="am">am</string>
+    <string name="Pm">Pm</string>
+>>>>>>>>> Temporary merge branch 2
 
 
 </resources>
