@@ -32,7 +32,11 @@
 
     <string name="am">ص</string>
     <string name="Pm">م</string>
+    <string name="got_it">تم</string>
     <string name="save">حفظ</string>
+    <string name="fertilizer">سماد</string>
+    <string name="quantity">كمية</string>
+    <string name="information">معلومات</string>
 
     <string-array name="every">
         <item>"كل يوم"</item>
