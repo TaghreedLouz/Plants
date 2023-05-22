@@ -26,7 +26,7 @@ public class IrrigationTimeActivity extends BaseActivity {
     ActivityIrrigationTimeBinding binding;
     List<Program> programList;
     IrrigationProgramAdapter adapter;
-   // Dialog dialog;
+    Dialog dialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,19 +49,19 @@ public class IrrigationTimeActivity extends BaseActivity {
 
             @Override
             public void onDetails(int position) {
-//                dialog = new Dialog(IrrigationTimeActivity.this);
-//                View dialogView = LayoutInflater.from(getApplicationContext()).inflate(R.layout.item_info, findViewById(R.id.info_dialog));
-//                dialog.setContentView(dialogView);
-//                dialog.show();
-//
-//               Button btn_ok = dialogView.findViewById(R.id.btn_ok);
-//
-//               btn_ok.setOnClickListener(new View.OnClickListener() {
-//                   @Override
-//                   public void onClick(View view) {
-//                       dialog.dismiss();
-//                   }
-//               });
+                dialog = new Dialog(IrrigationTimeActivity.this);
+                View dialogView = LayoutInflater.from(getApplicationContext()).inflate(R.layout.item_info, findViewById(R.id.info_dialog));
+                dialog.setContentView(dialogView);
+                dialog.show();
+
+               Button btn_ok = dialogView.findViewById(R.id.btn_ok);
+
+               btn_ok.setOnClickListener(new View.OnClickListener() {
+                   @Override
+                   public void onClick(View view) {
+                       dialog.dismiss();
+                   }
+               });
 
             }
         });

@@ -13,7 +13,7 @@ import java.util.List;
 
 @Dao
 public interface FertilizerDAO {
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertFertilizer(Fertilizer fertilizer);
 
     @Update
