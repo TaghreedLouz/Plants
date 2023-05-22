@@ -3,6 +3,7 @@ package com.ucasti.plants.Activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -31,7 +32,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         binding = ActivityAddNextIrrigationProgrameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         fertilizerList = new ArrayList<>();
-
+        Intent intent = getIntent();
         binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -66,15 +67,15 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         binding.btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = getIntent();
-                Program program = new Program(intent.getStringExtra("programName"),
+                long programID = intent.getLongExtra("programID", -1);
+
+                Program program = new Program(programID,intent.getStringExtra("programName"),
                         intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
                         intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
                         intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
                         binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
                         binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
                 updateProgram(program);
-               long programID= intent.getLongExtra("programID",-1);
                 for (int i = 0; i < fertilizerList.size(); i++) {
                     Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
                     addFertilizer(fertilizer);
