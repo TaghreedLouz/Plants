@@ -52,6 +52,11 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                             adapter.notifyItemRemoved(position);
                             adapter.notifyItemRangeChanged(position, fertilizerList.size());
                         }
+
+                        @Override
+                        public void onDetails(int position) {
+
+                        }
                     });
                     binding.rvFertilizer.setAdapter(adapter);
                     binding.rvFertilizer.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));

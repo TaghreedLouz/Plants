@@ -1,5 +1,8 @@
 package com.ucasti.plants.Adapters;
 
+import android.app.Dialog;
+import android.content.Context;
+import android.location.LocationManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -45,7 +48,7 @@ public class IrrigationProgramAdapter extends RecyclerView.Adapter<IrrigationPro
             holder.imgInfo.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-
+                    listener.onDetails(pos);
                 }
             });
         }

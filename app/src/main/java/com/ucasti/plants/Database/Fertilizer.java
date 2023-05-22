@@ -4,7 +4,7 @@ import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.PrimaryKey;
 
-@Entity(foreignKeys = {@ForeignKey(entity = Program.class, parentColumns = "id",
+@Entity(foreignKeys = {@ForeignKey(entity = Program.class, parentColumns = "programId",
         childColumns = "programID", onUpdate = ForeignKey.CASCADE, onDelete = ForeignKey.CASCADE)})
 public class Fertilizer {
 

@@ -41,11 +41,13 @@
         <item>"phosphorous"</item>
     </string-array>
 
-=========
     <string name="am">am</string>
     <string name="Pm">Pm</string>
+    <string name="got_it">Got It</string>
     <string name="save">Save</string>
-    >>>>>>>>> Temporary merge branch 2
+    <string name="fertilizer">Fertilizer</string>
+    <string name="quantity">Quantity</string>
+    <string name="information">Information</string>
 
 
 </resources>
