@@ -24,7 +24,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
     List<Fertilizer> fertilizerList;
 
     FertilizerAdapter adapter;
-    ProgramViewModel model;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,8 +31,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         binding = ActivityAddNextIrrigationProgrameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         fertilizerList = new ArrayList<>();
-        model = new ViewModelProvider(AddNextIrrigationProgramActivity.this)
-                .get(ProgramViewModel.class);
+
         binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -42,6 +40,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
 
                 if (!fertilizerTypeQuantity.isEmpty()) {
                     fertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
+                    binding.etFertilizerTypeQuantity.setText("");
                 }
 
                 if (fertilizerList.size() != 0) {
@@ -69,9 +68,12 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                         intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
                         binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
                         binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
-                addProgram(program);
-                Fertilizer fertilizer = new Fertilizer();
-                addFertilizer(fertilizer);
+                updateProgram(program);
+               long programID= intent.getLongExtra("programID",-1);
+                for (int i = 0; i < fertilizerList.size(); i++) {
+                    Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
+                    addFertilizer(fertilizer);
+                }
             }
         });
     }
@@ -80,8 +82,8 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         model.insertFertilizer(fertilizer);
     }
 
-    private void addProgram(Program program) {
-        model.insertProgram(program);
+    private void updateProgram(Program program) {
+        model.updateProgram(program);
     }
 
 }

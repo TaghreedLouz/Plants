@@ -20,13 +20,14 @@ public class ProgramRepository {
         fertilizerDAO = database.fertilizerDAO();
     }
 
-    void insertProgram(Program program) {
+    long insertProgram(Program program) {
         ProgramDatabase.databaseWriteExecutor.execute(new Runnable() {
             @Override
             public void run() {
                 programDAO.insertProgram(program);
             }
         });
+        return program.getProgramId();
     }
 
     void updateProgram(Program program) {

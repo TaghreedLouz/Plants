@@ -16,8 +16,9 @@ public class ProgramViewModel extends AndroidViewModel {
         repository = new ProgramRepository(application);
     }
 
-    public void insertProgram(Program program) {
+    public long insertProgram(Program program) {
         repository.insertProgram(program);
+        return program.getProgramId();
     }
 
     public void updateProgram(Program program) {

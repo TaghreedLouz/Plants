@@ -9,13 +9,14 @@ import androidx.room.PrimaryKey;
 public class Fertilizer {
 
     @PrimaryKey(autoGenerate = true)
-    int id;
+    long id;
     String name;
     String quantity;
 
-    int programID;
+    long programID;
 
-    public Fertilizer(String name, String quantity, int programID) {
+
+    public Fertilizer(String name, String quantity, long programID) {
         this.name = name;
         this.quantity = quantity;
         this.programID = programID;
@@ -45,11 +46,11 @@ public class Fertilizer {
         this.quantity = quantity;
     }
 
-    public int getProgramID() {
-        return programID;
+    public long getId() {
+        return id;
     }
 
-    public void setProgramID(int programID) {
-        this.programID = programID;
+    public void setId(long id) {
+        this.id = id;
     }
 }

@@ -12,7 +12,7 @@ import java.util.List;
 @Dao
 public interface ProgramDAO {
     @Insert
-    void insertProgram(Program program);
+    long insertProgram(Program program);
 
     @Update
     void updateProgram(Program program);

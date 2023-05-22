@@ -6,6 +6,7 @@ import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.View;
 
+import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.databinding.ActivityAddIrrigationProgrameBinding;
@@ -37,14 +38,22 @@ public class AddIrrigationProgramActivity extends BaseActivity {
                 String numOfDay = binding.etNumOfDay.getText().toString().trim();
                 String irrigationCycle = binding.spIrrigationCycle.getSelectedItem().toString();
 
+                Program program = new Program(programName,
+                        startIrrigation, startIrrigationTime,
+                        endIrrigation, endIrrigationTime,
+                        numOfDay, irrigationCycle,
+                        "", "", "", "");
+               long programID = model.insertProgram(program);
+
                 Intent intent = new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class);
-                intent.putExtra("programName",programName);
-                intent.putExtra("startIrrigation",startIrrigation);
-                intent.putExtra("startIrrigationTime",startIrrigationTime);
-                intent.putExtra("endIrrigation",endIrrigation);
-                intent.putExtra("endIrrigationTime",endIrrigationTime);
-                intent.putExtra("numOfDay",numOfDay);
-                intent.putExtra("irrigationCycle",irrigationCycle);
+                intent.putExtra("programName", programName);
+                intent.putExtra("startIrrigation", startIrrigation);
+                intent.putExtra("startIrrigationTime", startIrrigationTime);
+                intent.putExtra("endIrrigation", endIrrigation);
+                intent.putExtra("endIrrigationTime", endIrrigationTime);
+                intent.putExtra("numOfDay", numOfDay);
+                intent.putExtra("irrigationCycle", irrigationCycle);
+                intent.putExtra("programID", programID);
                 startActivity(intent);
             }
         });
@@ -112,7 +121,7 @@ public class AddIrrigationProgramActivity extends BaseActivity {
                                 }
 
                                 String time = hourOfDay + ":" + minute + " " + amPm;
-                                binding.etStartIrrigationTime.setText(time);
+                                binding.etEndIrrigationTime.setText(time);
 
                             }
                         },
