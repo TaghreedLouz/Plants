@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey;
 @Entity
 public class Program {
     @PrimaryKey(autoGenerate = true)
-    int programId;
+    long programId;
     String name;
     String startIrrigation;
 
@@ -53,8 +53,12 @@ public class Program {
         this.name = name;
     }
 
-    public int getProgramId() {
+    public long getProgramId() {
         return programId;
+    }
+
+    public void setProgramId(long programId) {
+        this.programId = programId;
     }
 
     public String getStartIrrigation() {
