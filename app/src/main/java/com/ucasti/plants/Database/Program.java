@@ -45,6 +45,21 @@ public class Program {
         this.ec = ec;
     }
 
+    public Program(long programId, String name, String startIrrigation, String startIrrigationTime, String endIrrigation, String endIrrigationTime, String numberOfDay, String irrigationCycle, String quantityOfWater, String quantityOfFertilizer, String ph, String ec) {
+        this.programId = programId;
+        this.name = name;
+        this.startIrrigation = startIrrigation;
+        this.startIrrigationTime = startIrrigationTime;
+        this.endIrrigation = endIrrigation;
+        this.endIrrigationTime = endIrrigationTime;
+        this.numberOfDay = numberOfDay;
+        this.irrigationCycle = irrigationCycle;
+        this.quantityOfWater = quantityOfWater;
+        this.quantityOfFertilizer = quantityOfFertilizer;
+        this.ph = ph;
+        this.ec = ec;
+    }
+
     public String getName() {
         return name;
     }

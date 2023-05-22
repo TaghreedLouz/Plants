@@ -9,6 +9,9 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 public class ProgramRepository {
     ProgramDAO programDAO;
@@ -21,13 +24,21 @@ public class ProgramRepository {
     }
 
     long insertProgram(Program program) {
-        ProgramDatabase.databaseWriteExecutor.execute(new Runnable() {
+        Callable<Long> insertTask = new Callable<Long>() {
             @Override
-            public void run() {
-                programDAO.insertProgram(program);
+            public Long call() throws Exception {
+                return programDAO.insertProgram(program);
             }
-        });
-        return program.getProgramId();
+        };
+        Future<Long> future = ProgramDatabase.databaseWriteExecutor.submit(insertTask);
+
+        try {
+            return future.get(); // ارجاع id العنصر الذي تم تخزينه
+        } catch (InterruptedException | ExecutionException e) {
+            // معالجة الاستثناءات هنا
+        }
+
+        return -1; // قيمة تعبر عن حدوث خطأ
     }
 
     void updateProgram(Program program) {
