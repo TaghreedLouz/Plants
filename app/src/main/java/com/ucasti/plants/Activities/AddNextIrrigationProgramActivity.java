@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.ucasti.plants.Adapters.FertilizerAdapter;
 import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.Database.ProgramViewModel;
+import com.ucasti.plants.Listeneres.FertilizerListener;
 import com.ucasti.plants.Listeneres.ProgramListener;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.Database.Fertilizer;
@@ -25,6 +27,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
     List<Fertilizer> fertilizerList;
 
     FertilizerAdapter adapter;
+    Intent intent2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +36,31 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         setContentView(binding.getRoot());
         fertilizerList = new ArrayList<>();
         Intent intent = getIntent();
+        intent2 = getIntent();
+
+        if (intent2 != null) {
+            Program program = (Program) intent2.getSerializableExtra("program");
+            binding.etAmountOfWater.setText(program.getQuantityOfWater());
+            binding.etQuantityOfFertilizer.setText(program.getQuantityOfFertilizer());
+            binding.etPH.setText(program.getPh());
+            binding.etTC.setText(program.getEc());
+            long programId = intent2.getLongExtra("programId", -1);
+            if (programId != -1) {
+                model.getAllFertilizerByProgramID(programId).observe(this, new Observer<List<Fertilizer>>() {
+                    @Override
+                    public void onChanged(List<Fertilizer> fertilizers) {
+                        adapter = new FertilizerAdapter(fertilizers, new FertilizerListener() {
+                            @Override
+                            public void onDelete(int position) {
+                                model.deleteFertilizer(fertilizers.get(position));
+                            }
+                        });
+                        binding.rvFertilizer.setAdapter(adapter);
+                        binding.rvFertilizer.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
+                    }
+                });
+            }
+        }
         binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -45,17 +73,12 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                 }
 
                 if (fertilizerList.size() != 0) {
-                    adapter = new FertilizerAdapter(fertilizerList, new ProgramListener() {
+                    adapter = new FertilizerAdapter(fertilizerList, new FertilizerListener() {
                         @Override
                         public void onDelete(int position) {
                             fertilizerList.remove(fertilizerList.get(position));
                             adapter.notifyItemRemoved(position);
                             adapter.notifyItemRangeChanged(position, fertilizerList.size());
-                        }
-
-                        @Override
-                        public void onDetails(int position) {
-
                         }
                     });
                     binding.rvFertilizer.setAdapter(adapter);
@@ -69,7 +92,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
             public void onClick(View view) {
                 long programID = intent.getLongExtra("programID", -1);
 
-                Program program = new Program(programID,intent.getStringExtra("programName"),
+                Program program = new Program(programID, intent.getStringExtra("programName"),
                         intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
                         intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
                         intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
@@ -80,8 +103,8 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                     Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
                     addFertilizer(fertilizer);
                 }
-               // finishAffinity();
-                startActivity(new Intent(getBaseContext(),IrrigationTimeActivity.class));
+                // finishAffinity();
+                startActivity(new Intent(getBaseContext(), IrrigationTimeActivity.class));
 //                AddIrrigationProgramActivity
                 finish();
             }

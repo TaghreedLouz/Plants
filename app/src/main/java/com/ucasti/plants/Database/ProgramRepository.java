@@ -90,7 +90,7 @@ public class ProgramRepository {
         });
     }
 
-    LiveData<List<Fertilizer>> getAllFertilizerByProgramID(int programID) {
+    LiveData<List<Fertilizer>> getAllFertilizerByProgramID(long programID) {
         return fertilizerDAO.getAllFertilizerByProgramID(programID);
     }
 }

@@ -51,6 +51,12 @@ public class IrrigationProgramAdapter extends RecyclerView.Adapter<IrrigationPro
                     listener.onDetails(pos);
                 }
             });
+            holder.imgEdit.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    listener.onEdit(pos);
+                }
+            });
         }
     }
 
