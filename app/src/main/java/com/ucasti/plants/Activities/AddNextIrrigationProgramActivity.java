@@ -80,6 +80,10 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                     Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
                     addFertilizer(fertilizer);
                 }
+               // finishAffinity();
+                startActivity(new Intent(getBaseContext(),IrrigationTimeActivity.class));
+//                AddIrrigationProgramActivity
+                finish();
             }
         });
     }
