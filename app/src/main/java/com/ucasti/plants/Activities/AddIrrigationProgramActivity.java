@@ -18,6 +18,7 @@ import java.util.Calendar;
 public class AddIrrigationProgramActivity extends BaseActivity {
 
     ActivityAddIrrigationProgrameBinding binding;
+    Intent intent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +28,17 @@ public class AddIrrigationProgramActivity extends BaseActivity {
 
         Context context = getApplicationContext();
         Resources resources = context.getResources();
+
+        intent = getIntent();
+        if (intent != null) {
+            Program program = (Program) intent.getSerializableExtra("program");
+            binding.etProgramName.setText(program.getName());
+            binding.etStartIrrigation.setText(program.getStartIrrigation());
+            binding.etStartIrrigationTime.setText(program.getEndIrrigationTime());
+            binding.etEndIrrigation.setText(program.getEndIrrigation());
+            binding.etEndIrrigationTime.setText(program.getEndIrrigationTime());
+            binding.etNumOfDay.setText(program.getName());
+        }
         binding.tvNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -38,23 +50,56 @@ public class AddIrrigationProgramActivity extends BaseActivity {
                 String numOfDay = binding.etNumOfDay.getText().toString().trim();
                 String irrigationCycle = binding.spIrrigationCycle.getSelectedItem().toString();
 
-                Program program = new Program(programName,
-                        startIrrigation, startIrrigationTime,
-                        endIrrigation, endIrrigationTime,
-                        numOfDay, irrigationCycle,
-                        "", "", "", "");
-               long programID = model.insertProgram(program);
+                if (programName.isEmpty()) {
+                    binding.etProgramName.setError("قم بملء هذا الحق");
+                } else if (startIrrigation.isEmpty()) {
+                    binding.etStartIrrigation.setError("قم بملء هذا الحق");
+                } else if (startIrrigationTime.isEmpty()) {
+                    binding.etProgramName.setError("قم بملء هذا الحق");
+                } else if (endIrrigation.isEmpty()) {
+                    binding.etEndIrrigation.setError("قم بملء هذا الحق");
+                } else if (endIrrigationTime.isEmpty()) {
+                    binding.etEndIrrigationTime.setError("قم بملء هذا الحق");
+                } else if (numOfDay.isEmpty()) {
+                    binding.etNumOfDay.setError("قم بملء هذا الحق");
+                } else {
+                    if (intent.getStringExtra("source").equals("add")) {
+                        Program program = new Program(programName,
+                                startIrrigation, startIrrigationTime,
+                                endIrrigation, endIrrigationTime,
+                                numOfDay, irrigationCycle,
+                                "", "", "", "");
+                        Intent intent1 = new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class);
+                        long programID = model.insertProgram(program);
+                        intent1.putExtra("programID", programID);
+                        intent1.putExtra("programName", programName);
+                        intent1.putExtra("startIrrigation", startIrrigation);
+                        intent1.putExtra("startIrrigationTime", startIrrigationTime);
+                        intent1.putExtra("endIrrigation", endIrrigation);
+                        intent1.putExtra("endIrrigationTime", endIrrigationTime);
+                        intent1.putExtra("numOfDay", numOfDay);
+                        intent1.putExtra("irrigationCycle", irrigationCycle);
+                        intent1.putExtra("sourceNext","addNext");
+                        startActivity(intent1);
+                    } else if (intent.getStringExtra("source").equals("edit")) {
+                        Intent intent1 = new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class);
+                        Program program = (Program) intent.getSerializableExtra("program");
+                        intent1.putExtra("programID",program.getProgramId());
+                        intent1.putExtra("programName", programName);
+                        intent1.putExtra("startIrrigation", startIrrigation);
+                        intent1.putExtra("startIrrigationTime", startIrrigationTime);
+                        intent1.putExtra("endIrrigation", endIrrigation);
+                        intent1.putExtra("endIrrigationTime", endIrrigationTime);
+                        intent1.putExtra("numOfDay", numOfDay);
+                        intent1.putExtra("irrigationCycle", irrigationCycle);
+                        intent1.putExtra("sourceNext","EditNext");
+                        intent1.putExtra("program",program);
+                        intent1.putExtra("programId",intent.getIntExtra("programId",-1));
+                        startActivity(intent1);
+                    }
 
-                Intent intent = new Intent(getBaseContext(), AddNextIrrigationProgramActivity.class);
-                intent.putExtra("programName", programName);
-                intent.putExtra("startIrrigation", startIrrigation);
-                intent.putExtra("startIrrigationTime", startIrrigationTime);
-                intent.putExtra("endIrrigation", endIrrigation);
-                intent.putExtra("endIrrigationTime", endIrrigationTime);
-                intent.putExtra("numOfDay", numOfDay);
-                intent.putExtra("irrigationCycle", irrigationCycle);
-                intent.putExtra("programID", programID);
-                startActivity(intent);
+                }
+
             }
         });
 

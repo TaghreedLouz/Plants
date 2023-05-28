@@ -12,8 +12,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.ucasti.plants.Adapters.IrrigationProgramAdapter;
+import com.ucasti.plants.Database.Fertilizer;
 import com.ucasti.plants.Listeneres.ProgramListener;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
@@ -28,12 +31,15 @@ public class IrrigationTimeActivity extends BaseActivity {
     List<Program> programList;
     IrrigationProgramAdapter adapter;
     Dialog dialog;
+    List<Fertilizer> fertilizerProgram;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityIrrigationTimeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        fertilizerProgram = new ArrayList<>();
 
         model.getAllProgram().observe(this, new Observer<List<Program>>() {
             @Override
@@ -43,9 +49,7 @@ public class IrrigationTimeActivity extends BaseActivity {
                     adapter = new IrrigationProgramAdapter(programList, new ProgramListener() {
                         @Override
                         public void onDelete(int position) {
-                            programList.remove(programList.get(position));
-                            adapter.notifyItemRemoved(position);
-                            adapter.notifyItemRangeChanged(position, programList.size());
+                            model.deleteProgram(programList.get(position));
                         }
 
                         @Override
@@ -56,6 +60,41 @@ public class IrrigationTimeActivity extends BaseActivity {
                             dialog.show();
 
                             Button btn_ok = dialogView.findViewById(R.id.btn_ok);
+                            TextView tvProgramName = dialogView.findViewById(R.id.tvProgramName);
+                            TextView tvStartIrrigation = dialogView.findViewById(R.id.tvStartIrrigation);
+                            TextView tvEndIrrigation = dialogView.findViewById(R.id.tvEndIrrigation);
+                            TextView tvNumOfDay = dialogView.findViewById(R.id.tvNumOfDay);
+                            TextView tvIrrigationCycle = dialogView.findViewById(R.id.tvIrrigationCycle);
+                            TextView tvQuantityOfWater = dialogView.findViewById(R.id.tvQuantityOfWater);
+                            TextView tvQuantityOfFertilizer = dialogView.findViewById(R.id.tvQuantityOfFertilizer);
+                            TextView tvPH = dialogView.findViewById(R.id.tvPH);
+                            TextView tvTC = dialogView.findViewById(R.id.tvTC);
+                            TextView tvFertilizerType = dialogView.findViewById(R.id.tvFertilizerType);
+                            TextView tvFertilizerTypeQuantity = dialogView.findViewById(R.id.tvFertilizerTypeQuantity);
+
+                            Program program = programList.get(position);
+                            tvProgramName.append(" : " + program.getName());
+                            tvStartIrrigation.append(" : " + program.getStartIrrigation() + " , " + program.getStartIrrigationTime());
+                            tvEndIrrigation.append(" : " + program.getEndIrrigation() + " , " + program.getEndIrrigationTime());
+                            tvNumOfDay.append(" : " + program.getNumberOfDay());
+                            tvIrrigationCycle.append(" : " + program.getIrrigationCycle());
+                            tvQuantityOfWater.append(" : " + program.getQuantityOfWater());
+                            tvQuantityOfFertilizer.append(" : " + program.getQuantityOfFertilizer());
+                            tvPH.append(" : " + program.getPh());
+                            tvTC.append(" : " + program.getEc());
+
+                            model.getAllFertilizerByProgramID(program.getProgramId()).observe(IrrigationTimeActivity.this, new Observer<List<Fertilizer>>() {
+                                @Override
+                                public void onChanged(List<Fertilizer> fertilizers) {
+                                    fertilizerProgram = fertilizers;
+
+                                    for (int i = 0; i < fertilizerProgram.size(); i++) {
+                                        Toast.makeText(IrrigationTimeActivity.this, "" + fertilizerProgram.get(i).getName(), Toast.LENGTH_SHORT).show();
+                                        tvFertilizerType.append(" : " + fertilizerProgram.get(i).getName() + "\n      ");
+                                        tvFertilizerTypeQuantity.append(" : " + fertilizerProgram.get(i).getQuantity() + "\n      ");
+                                    }
+                                }
+                            });
 
                             btn_ok.setOnClickListener(new View.OnClickListener() {
                                 @Override
@@ -64,6 +103,14 @@ public class IrrigationTimeActivity extends BaseActivity {
                                 }
                             });
 
+                        }
+                        @Override
+                        public void onEdit(int position) {
+                            Intent intent = new Intent(getBaseContext(), AddIrrigationProgramActivity.class);
+                            intent.putExtra("source", "edit");
+                            intent.putExtra("program",programList.get(position));
+                            intent.putExtra("programId",programList.get(position).getProgramId());
+                            startActivity(intent);
                         }
                     });
                     binding.rc.setAdapter(adapter);
@@ -77,7 +124,9 @@ public class IrrigationTimeActivity extends BaseActivity {
         binding.btnAddProgram.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(getBaseContext(), AddIrrigationProgramActivity.class));
+                Intent intent = new Intent(getBaseContext(), AddIrrigationProgramActivity.class);
+                intent.putExtra("source","add");
+                startActivity(intent);
             }
         });
     }

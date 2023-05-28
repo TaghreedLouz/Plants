@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ucasti.plants.Listeneres.FertilizerListener;
 import com.ucasti.plants.Listeneres.ProgramListener;
 import com.ucasti.plants.Database.Fertilizer;
 import com.ucasti.plants.databinding.ItemFertilizerBinding;
@@ -18,9 +19,9 @@ import java.util.List;
 public class FertilizerAdapter extends RecyclerView.Adapter<FertilizerAdapter.FertilizerHolder> {
 
     List<Fertilizer> fertilizerList;
-    ProgramListener listener;
+    FertilizerListener listener;
 
-    public FertilizerAdapter(List<Fertilizer> fertilizerList, ProgramListener listener) {
+    public FertilizerAdapter(List<Fertilizer> fertilizerList, FertilizerListener listener) {
         this.fertilizerList = fertilizerList;
         this.listener = listener;
     }

@@ -3,8 +3,10 @@ package com.ucasti.plants.Database;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+
 @Entity
-public class Program {
+public class Program implements Serializable {
     @PrimaryKey(autoGenerate = true)
     long programId;
     String name;
