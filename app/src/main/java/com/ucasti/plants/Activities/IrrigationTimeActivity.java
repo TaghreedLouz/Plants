@@ -1,5 +1,6 @@
 package com.ucasti.plants.Activities;
 
+import androidx.lifecycle.Observer;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,44 +35,49 @@ public class IrrigationTimeActivity extends BaseActivity {
         binding = ActivityIrrigationTimeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        programList = new ArrayList<>();
-        for (int i = 0; i < 10; i++) {
-            programList.add(new Program("برنامج" + i));
-        }
-
-        adapter = new IrrigationProgramAdapter(programList, new ProgramListener() {
+        model.getAllProgram().observe(this, new Observer<List<Program>>() {
             @Override
-            public void onDelete(int position) {
-                programList.remove(programList.get(position));
-                adapter.notifyItemRemoved(position);
-                adapter.notifyItemRangeChanged(position, programList.size());
-            }
+            public void onChanged(List<Program> programs) {
+                programList = programs;
+                if (programs.size() != 0) {
+                    adapter = new IrrigationProgramAdapter(programList, new ProgramListener() {
+                        @Override
+                        public void onDelete(int position) {
+                            programList.remove(programList.get(position));
+                            adapter.notifyItemRemoved(position);
+                            adapter.notifyItemRangeChanged(position, programList.size());
+                        }
 
-            @Override
-            public void onDetails(int position) {
-                dialog = new Dialog(IrrigationTimeActivity.this);
-                View dialogView = LayoutInflater.from(getApplicationContext()).inflate(R.layout.item_info, findViewById(R.id.info_dialog));
-                dialog.setContentView(dialogView);
-                dialog.show();
+                        @Override
+                        public void onDetails(int position) {
+                            dialog = new Dialog(IrrigationTimeActivity.this);
+                            View dialogView = LayoutInflater.from(getApplicationContext()).inflate(R.layout.item_info, findViewById(R.id.info_dialog));
+                            dialog.setContentView(dialogView);
+                            dialog.show();
 
-               Button btn_ok = dialogView.findViewById(R.id.btn_ok);
+                            Button btn_ok = dialogView.findViewById(R.id.btn_ok);
 
-               btn_ok.setOnClickListener(new View.OnClickListener() {
-                   @Override
-                   public void onClick(View view) {
-                       dialog.dismiss();
-                   }
-               });
+                            btn_ok.setOnClickListener(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View view) {
+                                    dialog.dismiss();
+                                }
+                            });
+
+                        }
+                    });
+                    binding.rc.setAdapter(adapter);
+                    binding.rc.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
+                }
 
             }
         });
-        binding.rc.setAdapter(adapter);
-        binding.rc.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
+
 
         binding.btnAddProgram.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(getBaseContext(),AddIrrigationProgramActivity.class));
+                startActivity(new Intent(getBaseContext(), AddIrrigationProgramActivity.class));
             }
         });
     }
