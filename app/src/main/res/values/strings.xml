@@ -48,6 +48,11 @@
     <string name="fertilizer">Fertilizer</string>
     <string name="quantity">Quantity</string>
     <string name="information">Information</string>
+    <string name="Measurements">Measurements</string>
+    <string name="main_pump">Main Pump</string>
+    <string name="fertilizer_pump">Fertilizer Pump</string>
+    <string name="tvAirValue">Air Value</string>
+    <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
 
 
 </resources>
