@@ -14,13 +14,13 @@ import java.util.List;
 @Dao
 public interface FertilizerDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insertFertilizer(Fertilizer fertilizer);
+    void insertFertilizer(Fertilizer... fertilizer);
 
     @Update
     void updateFertilizer(Fertilizer fertilizer);
 
     @Delete
-    void deleteFertilizer(Fertilizer fertilizer);
+    void deleteFertilizer(Fertilizer... fertilizer);
 
     @Query("select * from fertilizer where programID =:programID order by id")
     LiveData<List<Fertilizer>> getAllFertilizerByProgramID(long programID);

@@ -32,7 +32,7 @@ public class ProgramViewModel extends AndroidViewModel {
         return repository.getAllProgram();
     }
 
-    public void insertFertilizer(Fertilizer fertilizer) {
+    public void insertFertilizer(Fertilizer... fertilizer) {
         repository.insertFertilizer(fertilizer);
     }
 
@@ -40,7 +40,7 @@ public class ProgramViewModel extends AndroidViewModel {
         repository.updateFertilizer(fertilizer);
     }
 
-    public void deleteFertilizer(Fertilizer fertilizer) {
+    public void deleteFertilizer(Fertilizer... fertilizer) {
         repository.deleteFertilizer(fertilizer);
     }
 

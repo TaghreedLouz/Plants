@@ -63,7 +63,7 @@ public class ProgramRepository {
         return programDAO.getAllProgram();
     }
 
-    void insertFertilizer(Fertilizer fertilizer) {
+    void insertFertilizer(Fertilizer... fertilizer) {
         ProgramDatabase.databaseWriteExecutor.execute(new Runnable() {
             @Override
             public void run() {
@@ -81,7 +81,7 @@ public class ProgramRepository {
         });
     }
 
-    void deleteFertilizer(Fertilizer fertilizer) {
+    void deleteFertilizer(Fertilizer... fertilizer) {
         ProgramDatabase.databaseWriteExecutor.execute(new Runnable() {
             @Override
             public void run() {

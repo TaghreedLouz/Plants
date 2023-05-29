@@ -58,6 +58,7 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                         adapter = new FertilizerAdapter(fertilizerList, new FertilizerListener() {
                             @Override
                             public void onDelete(int position) {
+                                /////////////////////
                                 model.deleteFertilizer(fertilizers.get(position));
                                 fertilizerList.remove(fertilizerList.get(position));
                                 newFertilizerList.remove(newFertilizerList.get(position));
@@ -127,10 +128,12 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                             binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
                             binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
                     updateProgram(program);
+                ////////////////////////////////////
                     for (int i = 0; i < fertilizerList.size(); i++) {
                         Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
                         addFertilizer(fertilizer);
                     }
+
                 } else if (intent2.getStringExtra("sourceNext").equals("editNext")) {
                     long programID = intent.getLongExtra("programID", -1);
 
@@ -142,10 +145,14 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                             binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
                     updateProgram(program);
 
-                    for (int i = 0; i < newFertilizerList.size(); i++) {
-                        Fertilizer fertilizer = new Fertilizer(newFertilizerList.get(i).getName(), newFertilizerList.get(i).getQuantity(), programID);
-                        addFertilizer(fertilizer);
-                    }
+                    // Delete All fertilizers for program id
+
+          //          model.deleteAllFertByProgramId(programID);
+model.insertFertilizer(fertilizerList.toArray(new Fertilizer[0]));
+//                    for (int i = 0; i < newFertilizerList.size(); i++) {
+//                        Fertilizer fertilizer = new Fertilizer(newFertilizerList.get(i).getName(), newFertilizerList.get(i).getQuantity(), programID);
+//                        addFertilizer(fertilizer);
+//                    }
                 }
 
 
