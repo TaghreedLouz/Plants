@@ -30,14 +30,14 @@ public class AddIrrigationProgramActivity extends BaseActivity {
         Resources resources = context.getResources();
 
         intent = getIntent();
-        if (intent != null) {
+        if (intent.getStringExtra("source").equals("edit")) {
             Program program = (Program) intent.getSerializableExtra("program");
             binding.etProgramName.setText(program.getName());
             binding.etStartIrrigation.setText(program.getStartIrrigation());
             binding.etStartIrrigationTime.setText(program.getEndIrrigationTime());
             binding.etEndIrrigation.setText(program.getEndIrrigation());
             binding.etEndIrrigationTime.setText(program.getEndIrrigationTime());
-            binding.etNumOfDay.setText(program.getName());
+            binding.etNumOfDay.setText(program.getNumberOfDay());
         }
         binding.tvNext.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -92,9 +92,9 @@ public class AddIrrigationProgramActivity extends BaseActivity {
                         intent1.putExtra("endIrrigationTime", endIrrigationTime);
                         intent1.putExtra("numOfDay", numOfDay);
                         intent1.putExtra("irrigationCycle", irrigationCycle);
-                        intent1.putExtra("sourceNext","EditNext");
+                        intent1.putExtra("sourceNext","editNext");
                         intent1.putExtra("program",program);
-                        intent1.putExtra("programId",intent.getIntExtra("programId",-1));
+                        intent1.putExtra("programId",intent.getLongExtra("programId",-1));
                         startActivity(intent1);
                     }
 
