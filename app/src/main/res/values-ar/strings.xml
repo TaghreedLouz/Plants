@@ -37,10 +37,12 @@
     <string name="fertilizer">سماد</string>
     <string name="quantity">كمية</string>
     <string name="information">معلومات</string>
-    <string name="Measurements">Measurements</string>
-    <string name="main_pump">Main Pump</string>
-    <string name="fertilizer_pump">Fertilizer Pump</string>
+    <string name="Measurements">قياسات</string>
+    <string name="main_pump">المضخة الرئيسية</string>
+    <string name="fertilizer_pump">مضخة السماد</string>
     <string name="tvAirValue">Air Value</string>
+    <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
+
 
     <string-array name="every">
         <item>"كل يوم"</item>

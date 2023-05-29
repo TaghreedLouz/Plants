@@ -28,5 +28,12 @@ ActivityHomeBinding binding;
             }
         });
 
+        binding.layMeasurements.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(),MeasurementsActivity.class));
+            }
+        });
+
     }
 }

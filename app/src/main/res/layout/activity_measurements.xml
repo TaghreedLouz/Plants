@@ -246,16 +246,6 @@
 
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_ok"
-                android:layout_width="@dimen/_70sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_weight="1"
-                android:backgroundTint="#3F9342"
-                android:text="@string/mdtp_ok"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_14ssp" />
 
         </LinearLayout>
 

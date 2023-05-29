@@ -133,6 +133,7 @@
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/layMeasurements"
                 android:layout_width="@dimen/_90sdp"
                 android:layout_height="@dimen/_100sdp"
                 android:layout_marginEnd="@dimen/_30sdp"
@@ -240,7 +241,6 @@
             android:layout_marginTop="@dimen/_20sdp"
             android:backgroundTint="#3F9342"
             android:drawableStart="@android:drawable/ic_lock_power_off"
-            android:drawableEnd="@drawable/ic_arrow"
             android:drawablePadding="@dimen/_2sdp"
             android:text="@string/btn_run"
             android:textColor="@color/white"

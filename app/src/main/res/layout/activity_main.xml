@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="#C2FF7B"
     android:keepScreenOn="true"
+    android:id="@+id/app"
     tools:context=".Activities.MainActivity">
 
     <ImageView
