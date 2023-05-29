@@ -4,11 +4,13 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.View;
 
 import com.ucasti.plants.R;
+import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.databinding.ActivityMeasurementsBinding;
 
-public class MeasurementsActivity extends AppCompatActivity {
+public class MeasurementsActivity extends BaseActivity {
 
     ActivityMeasurementsBinding binding;
 
@@ -17,5 +19,6 @@ public class MeasurementsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMeasurementsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
     }
 }
