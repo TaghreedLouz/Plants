@@ -26,6 +26,8 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
     ActivityAddNextIrrigationProgrameBinding binding;
     List<Fertilizer> fertilizerList;
 
+    List<Fertilizer> newFertilizerList;
+
     FertilizerAdapter adapter;
     Intent intent2;
 
@@ -37,22 +39,30 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         fertilizerList = new ArrayList<>();
         Intent intent = getIntent();
         intent2 = getIntent();
+        newFertilizerList = new ArrayList<>();
 
-        if (intent2 != null) {
+        if (intent2.getStringExtra("sourceNext").equals("editNext")) {
+            //عملية التعديل
             Program program = (Program) intent2.getSerializableExtra("program");
             binding.etAmountOfWater.setText(program.getQuantityOfWater());
             binding.etQuantityOfFertilizer.setText(program.getQuantityOfFertilizer());
             binding.etPH.setText(program.getPh());
             binding.etTC.setText(program.getEc());
             long programId = intent2.getLongExtra("programId", -1);
+
             if (programId != -1) {
                 model.getAllFertilizerByProgramID(programId).observe(this, new Observer<List<Fertilizer>>() {
                     @Override
                     public void onChanged(List<Fertilizer> fertilizers) {
-                        adapter = new FertilizerAdapter(fertilizers, new FertilizerListener() {
+                        fertilizerList = fertilizers;
+                        adapter = new FertilizerAdapter(fertilizerList, new FertilizerListener() {
                             @Override
                             public void onDelete(int position) {
                                 model.deleteFertilizer(fertilizers.get(position));
+                                fertilizerList.remove(fertilizerList.get(position));
+                                newFertilizerList.remove(newFertilizerList.get(position));
+                                adapter.notifyItemRemoved(position);
+                                adapter.notifyItemRangeChanged(position, fertilizerList.size());
                             }
                         });
                         binding.rvFertilizer.setAdapter(adapter);
@@ -60,49 +70,85 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                     }
                 });
             }
+            binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    String fertilizerType = binding.spFertilizerType.getSelectedItem().toString();
+                    String fertilizerTypeQuantity = binding.etFertilizerTypeQuantity.getText().toString().trim();
+
+                    if (!fertilizerTypeQuantity.isEmpty()) {
+                        fertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
+                        newFertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
+                        binding.etFertilizerTypeQuantity.setText("");
+                        adapter.notifyDataSetChanged();
+                    }
+                }
+            });
+        } else if (intent2.getStringExtra("sourceNext").equals("addNext")) {
+            binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    String fertilizerType = binding.spFertilizerType.getSelectedItem().toString();
+                    String fertilizerTypeQuantity = binding.etFertilizerTypeQuantity.getText().toString().trim();
+
+                    if (!fertilizerTypeQuantity.isEmpty()) {
+                        fertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
+                        binding.etFertilizerTypeQuantity.setText("");
+                    }
+
+                    if (fertilizerList.size() != 0) {
+                        adapter = new FertilizerAdapter(fertilizerList, new FertilizerListener() {
+                            @Override
+                            public void onDelete(int position) {
+                                fertilizerList.remove(fertilizerList.get(position));
+                                adapter.notifyItemRemoved(position);
+                                adapter.notifyItemRangeChanged(position, fertilizerList.size());
+                            }
+                        });
+                        binding.rvFertilizer.setAdapter(adapter);
+                        binding.rvFertilizer.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
+                    }
+                }
+            });
+
         }
-        binding.imgAddFertilizer.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String fertilizerType = binding.spFertilizerType.getSelectedItem().toString();
-                String fertilizerTypeQuantity = binding.etFertilizerTypeQuantity.getText().toString().trim();
-
-                if (!fertilizerTypeQuantity.isEmpty()) {
-                    fertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
-                    binding.etFertilizerTypeQuantity.setText("");
-                }
-
-                if (fertilizerList.size() != 0) {
-                    adapter = new FertilizerAdapter(fertilizerList, new FertilizerListener() {
-                        @Override
-                        public void onDelete(int position) {
-                            fertilizerList.remove(fertilizerList.get(position));
-                            adapter.notifyItemRemoved(position);
-                            adapter.notifyItemRangeChanged(position, fertilizerList.size());
-                        }
-                    });
-                    binding.rvFertilizer.setAdapter(adapter);
-                    binding.rvFertilizer.setLayoutManager(new LinearLayoutManager(getBaseContext(), RecyclerView.VERTICAL, false));
-                }
-            }
-        });
 
         binding.btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                long programID = intent.getLongExtra("programID", -1);
 
-                Program program = new Program(programID, intent.getStringExtra("programName"),
-                        intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
-                        intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
-                        intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
-                        binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
-                        binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
-                updateProgram(program);
-                for (int i = 0; i < fertilizerList.size(); i++) {
-                    Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
-                    addFertilizer(fertilizer);
+                if (intent2.getStringExtra("sourceNext").equals("addNext")) {
+                    long programID = intent.getLongExtra("programID", -1);
+
+                    Program program = new Program(programID, intent.getStringExtra("programName"),
+                            intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
+                            intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
+                            intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
+                            binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
+                            binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
+                    updateProgram(program);
+                    for (int i = 0; i < fertilizerList.size(); i++) {
+                        Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
+                        addFertilizer(fertilizer);
+                    }
+                } else if (intent2.getStringExtra("sourceNext").equals("editNext")) {
+                    long programID = intent.getLongExtra("programID", -1);
+
+                    Program program = new Program(programID, intent.getStringExtra("programName"),
+                            intent.getStringExtra("startIrrigation"), intent.getStringExtra("startIrrigationTime"),
+                            intent.getStringExtra("endIrrigation"), intent.getStringExtra("endIrrigationTime"),
+                            intent.getStringExtra("numOfDay"), intent.getStringExtra("irrigationCycle"),
+                            binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
+                            binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
+                    updateProgram(program);
+
+                    for (int i = 0; i < newFertilizerList.size(); i++) {
+                        Fertilizer fertilizer = new Fertilizer(newFertilizerList.get(i).getName(), newFertilizerList.get(i).getQuantity(), programID);
+                        addFertilizer(fertilizer);
+                    }
                 }
+
+
                 // finishAffinity();
                 startActivity(new Intent(getBaseContext(), IrrigationTimeActivity.class));
 //                AddIrrigationProgramActivity
