@@ -24,4 +24,8 @@ public interface FertilizerDAO {
 
     @Query("select * from fertilizer where programID =:programID order by id")
     LiveData<List<Fertilizer>> getAllFertilizerByProgramID(long programID);
+
+    @Query("delete from fertilizer where programID =:programID")
+    void deleteAllFertilizerByProgramId(long programID);
+
 }

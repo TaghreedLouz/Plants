@@ -22,6 +22,7 @@
     <string name="tvIrrigationCycle">Irrigation cycle</string>
     <string name="hh_mm_ss">hh:mm:ss</string>
     <string name="next">Next</string>
+    <string name="previous">previous</string>
     <string name="quantity_of_water">Quantity of water</string>
     <string name="ph">PH</string>
     <string name="tc">TC</string>
@@ -53,6 +54,8 @@
     <string name="fertilizer_pump">Fertilizer Pump</string>
     <string name="tvAirValue">Air Value</string>
     <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="irrigation_program">Irrigation Programs</string>
     <string name="crops_details">Crops Details</string>
