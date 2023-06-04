@@ -26,8 +26,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
     ActivityAddNextIrrigationProgrameBinding binding;
     List<Fertilizer> fertilizerList;
 
-    List<Fertilizer> newFertilizerList;
-
     FertilizerAdapter adapter;
     Intent intent2;
 
@@ -39,7 +37,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
         fertilizerList = new ArrayList<>();
         Intent intent = getIntent();
         intent2 = getIntent();
-        newFertilizerList = new ArrayList<>();
 
         if (intent2.getStringExtra("sourceNext").equals("editNext")) {
             //عملية التعديل
@@ -61,7 +58,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                                 /////////////////////
                                 model.deleteFertilizer(fertilizers.get(position));
                                 fertilizerList.remove(fertilizerList.get(position));
-                                newFertilizerList.remove(newFertilizerList.get(position));
                                 adapter.notifyItemRemoved(position);
                                 adapter.notifyItemRangeChanged(position, fertilizerList.size());
                             }
@@ -79,7 +75,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
 
                     if (!fertilizerTypeQuantity.isEmpty()) {
                         fertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
-                        newFertilizerList.add(new Fertilizer(fertilizerType, fertilizerTypeQuantity));
                         binding.etFertilizerTypeQuantity.setText("");
                         adapter.notifyDataSetChanged();
                     }
@@ -128,7 +123,6 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                             binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
                             binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
                     updateProgram(program);
-                ////////////////////////////////////
                     for (int i = 0; i < fertilizerList.size(); i++) {
                         Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
                         addFertilizer(fertilizer);
@@ -146,13 +140,12 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
                     updateProgram(program);
 
                     // Delete All fertilizers for program id
-
-          //          model.deleteAllFertByProgramId(programID);
-model.insertFertilizer(fertilizerList.toArray(new Fertilizer[0]));
-//                    for (int i = 0; i < newFertilizerList.size(); i++) {
-//                        Fertilizer fertilizer = new Fertilizer(newFertilizerList.get(i).getName(), newFertilizerList.get(i).getQuantity(), programID);
-//                        addFertilizer(fertilizer);
-//                    }
+                    model.deleteAllFertilizerByProgramId(programID);
+//                    model.insertFertilizer(fertilizerList.toArray(new Fertilizer[0]));
+                    for (int i = 0; i < fertilizerList.size(); i++) {
+                        Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
+                        addFertilizer(fertilizer);
+                    }
                 }
 
 

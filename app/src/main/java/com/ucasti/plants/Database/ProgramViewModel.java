@@ -47,4 +47,8 @@ public class ProgramViewModel extends AndroidViewModel {
     public LiveData<List<Fertilizer>> getAllFertilizerByProgramID(long programID) {
         return repository.getAllFertilizerByProgramID(programID);
     }
+
+    public void deleteAllFertilizerByProgramId(long programID) {
+        repository.deleteAllFertilizerByProgramId(programID);
+    }
 }
