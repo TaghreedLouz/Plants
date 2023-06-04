@@ -1,7 +1,14 @@
 package com.ucasti.plants.Activities;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.widget.Toast;
 
@@ -15,6 +22,7 @@ import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.Database.ProgramViewModel;
 import com.ucasti.plants.Listeneres.FertilizerListener;
 import com.ucasti.plants.Listeneres.ProgramListener;
+import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.Database.Fertilizer;
 import com.ucasti.plants.databinding.ActivityAddNextIrrigationProgrameBinding;
@@ -33,6 +41,18 @@ public class AddNextIrrigationProgramActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityAddNextIrrigationProgrameBinding.inflate(getLayoutInflater());
+
+        // Make ActionBar transparent
+        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
+        SpannableString s = new SpannableString(getString(R.string.add_irrigation_program));
+        s.setSpan(new ForegroundColorSpan(Color.parseColor("#3F9342")), 0, s.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        getSupportActionBar().setTitle(s);
+        getSupportActionBar().setElevation(0);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Drawable backArrow = getResources().getDrawable(R.drawable.ic_arrow_back);
+        backArrow.setColorFilter(getResources().getColor(R.color.green), PorterDuff.Mode.SRC_ATOP);
+        getSupportActionBar().setHomeAsUpIndicator(backArrow);
+
         setContentView(binding.getRoot());
         fertilizerList = new ArrayList<>();
         Intent intent = getIntent();

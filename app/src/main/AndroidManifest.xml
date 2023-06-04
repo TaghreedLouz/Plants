@@ -3,6 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.ucasti.plants">
 
+
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -13,17 +19,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Plants"
         tools:targetApi="31">
+
+
+
+
         <activity
             android:name=".Activities.MeasurementsActivity"
+            android:parentActivityName=".Activities.HomeActivity"
             android:exported="false" />
         <activity
             android:name=".Activities.AddNextIrrigationProgramActivity"
+            android:parentActivityName=".Activities.AddIrrigationProgramActivity"
+
             android:exported="false" />
         <activity
             android:name=".Activities.AddIrrigationProgramActivity"
+            android:parentActivityName=".Activities.HomeActivity"
             android:exported="true" />
         <activity
             android:name=".Activities.TimeAndDateActivity"
+            android:parentActivityName=".Activities.HomeActivity"
             android:exported="false" />
         <activity
             android:name=".Activities.MainActivity"
@@ -39,6 +54,7 @@
             android:exported="true" />
         <activity
             android:name=".Activities.IrrigationTimeActivity"
+            android:parentActivityName=".Activities.HomeActivity"
             android:exported="true" />
     </application>
 

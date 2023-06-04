@@ -20,7 +20,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/information"
-            android:textColor="#3F9342"
+            android:textColor="@color/green"
             android:textSize="@dimen/_14sdp"
             android:textStyle="bold" />
 
