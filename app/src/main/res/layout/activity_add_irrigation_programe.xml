@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,242 +7,248 @@
     android:background="#E4FBC9"
     android:fillViewport="true"
     android:orientation="vertical"
+    android:id="@+id/container"
     android:padding="@dimen/_16sdp"
     tools:context=".Activities.AddIrrigationProgramActivity">
 
-
-    <LinearLayout
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager2"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvActivityTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_20sdp"
-            android:text="@string/add_irrigation_program"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_20sdp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_45sdp"
-            android:layout_marginBottom="@dimen/_6sdp"
-            android:gravity="start"
-            android:orientation="horizontal"
-            android:padding="@dimen/_5sdp"
-            android:paddingStart="@dimen/_20sdp"
-            android:paddingEnd="@dimen/_20sdp">
-
-            <TextView
-                android:id="@+id/tvProgramName"
-                android:layout_width="@dimen/_140sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/program_name"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-
-            <EditText
-                android:id="@+id/etProgramName"
-                android:layout_width="@dimen/_280sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/edit_text_bg"
-                android:inputType="text"
-                android:padding="@dimen/_6sdp"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_45sdp"
-            android:layout_marginBottom="@dimen/_6sdp"
-            android:gravity="start"
-            android:orientation="horizontal"
-            android:padding="@dimen/_5sdp"
-            android:paddingStart="@dimen/_20sdp"
-            android:paddingEnd="@dimen/_20sdp">
-
-            <TextView
-                android:id="@+id/tvStartIrrigation"
-                android:layout_width="@dimen/_140sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/start_irrigation_at"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-
-            <EditText
-                android:id="@+id/etStartIrrigation"
-                android:layout_width="@dimen/_134sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="@dimen/_10sdp"
-                android:background="@drawable/edit_text_bg"
-                android:drawableEnd="@drawable/ic_date"
-                android:hint="@string/dd_mm_yy"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:padding="@dimen/_6sdp"
-                android:textColorHint="#D3D3D3"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-            <EditText
-                android:id="@+id/etStartIrrigationTime"
-                android:layout_width="@dimen/_134sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/edit_text_bg"
-                android:drawableEnd="@drawable/ic_timer"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/hh_mm_ss"
-                android:padding="@dimen/_6sdp"
-                android:textColorHint="#D3D3D3"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_45sdp"
-            android:layout_marginBottom="@dimen/_6sdp"
-            android:gravity="start"
-            android:orientation="horizontal"
-            android:padding="@dimen/_5sdp"
-            android:paddingStart="@dimen/_20sdp"
-            android:paddingEnd="@dimen/_20sdp">
-
-            <TextView
-                android:id="@+id/tvEndIrrigation"
-                android:layout_width="@dimen/_140sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/end_irrigation_at"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-
-            <EditText
-                android:id="@+id/etEndIrrigation"
-                android:layout_width="@dimen/_134sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="@dimen/_10sdp"
-                android:background="@drawable/edit_text_bg"
-                android:drawableEnd="@drawable/ic_date"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/dd_mm_yy"
-                android:padding="@dimen/_6sdp"
-                android:textColorHint="#D3D3D3"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-            <EditText
-                android:id="@+id/etEndIrrigationTime"
-                android:layout_width="@dimen/_134sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/edit_text_bg"
-                android:drawableEnd="@drawable/ic_timer"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/hh_mm_ss"
-                android:padding="@dimen/_6sdp"
-                android:textColorHint="#D3D3D3"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_45sdp"
-            android:layout_marginBottom="@dimen/_6sdp"
-            android:gravity="start"
-            android:orientation="horizontal"
-            android:padding="@dimen/_5sdp"
-            android:paddingStart="@dimen/_20sdp"
-            android:paddingEnd="@dimen/_20sdp">
-
-            <TextView
-                android:id="@+id/tvNumOfDay"
-                android:layout_width="@dimen/_140sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/number_of_day"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-
-            <EditText
-                android:id="@+id/etNumOfDay"
-                android:layout_width="@dimen/_280sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/edit_text_bg"
-                android:inputType="number"
-                android:padding="@dimen/_6sdp"
-                android:textSize="@dimen/_12ssp"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_45sdp"
-            android:layout_marginBottom="@dimen/_6sdp"
-            android:gravity="start"
-            android:orientation="horizontal"
-            android:padding="@dimen/_5sdp"
-            android:paddingStart="@dimen/_20sdp"
-            android:paddingEnd="@dimen/_20sdp">
-
-            <TextView
-                android:id="@+id/tvIrrigationCycle"
-                android:layout_width="@dimen/_140sdp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/tvIrrigationCycle"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-
-            <Spinner
-                android:id="@+id/spIrrigationCycle"
-                android:layout_width="@dimen/_280sdp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/edit_text_bg"
-                android:entries="@array/every"
-                android:textSize="@dimen/_12ssp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="end"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/tvNext"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="@dimen/_25sdp"
-                android:drawableEnd="@drawable/ic_next"
-                android:drawablePadding="@dimen/_14sdp"
-                android:padding="@dimen/_20sdp"
-                android:text="@string/next"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp" />
-        </LinearLayout>
+        android:layout_height="match_parent" />
 
 
-    </LinearLayout>
-</ScrollView>
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="vertical">-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/tvActivityTitle"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginBottom="@dimen/_20sdp"-->
+<!--            android:text="@string/add_irrigation_program"-->
+<!--            android:textColor="@color/black"-->
+<!--            android:textSize="@dimen/_20sdp"-->
+<!--            android:textStyle="bold" />-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_45sdp"-->
+<!--            android:layout_marginBottom="@dimen/_6sdp"-->
+<!--            android:gravity="start"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="@dimen/_5sdp"-->
+<!--            android:paddingStart="@dimen/_20sdp"-->
+<!--            android:paddingEnd="@dimen/_20sdp">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvProgramName"-->
+<!--                android:layout_width="@dimen/_140sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:text="@string/program_name"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etProgramName"-->
+<!--                android:layout_width="@dimen/_280sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:inputType="text"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_45sdp"-->
+<!--            android:layout_marginBottom="@dimen/_6sdp"-->
+<!--            android:gravity="start"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="@dimen/_5sdp"-->
+<!--            android:paddingStart="@dimen/_20sdp"-->
+<!--            android:paddingEnd="@dimen/_20sdp">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvStartIrrigation"-->
+<!--                android:layout_width="@dimen/_140sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:text="@string/start_irrigation_at"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etStartIrrigation"-->
+<!--                android:layout_width="@dimen/_134sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:layout_marginEnd="@dimen/_10sdp"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:drawableEnd="@drawable/ic_date"-->
+<!--                android:hint="@string/dd_mm_yy"-->
+<!--                android:focusable="false"-->
+<!--                android:focusableInTouchMode="false"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textColorHint="#D3D3D3"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etStartIrrigationTime"-->
+<!--                android:layout_width="@dimen/_134sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:drawableEnd="@drawable/ic_timer"-->
+<!--                android:focusable="false"-->
+<!--                android:focusableInTouchMode="false"-->
+<!--                android:hint="@string/hh_mm_ss"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textColorHint="#D3D3D3"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_45sdp"-->
+<!--            android:layout_marginBottom="@dimen/_6sdp"-->
+<!--            android:gravity="start"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="@dimen/_5sdp"-->
+<!--            android:paddingStart="@dimen/_20sdp"-->
+<!--            android:paddingEnd="@dimen/_20sdp">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvEndIrrigation"-->
+<!--                android:layout_width="@dimen/_140sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center"-->
+<!--                android:text="@string/end_irrigation_at"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etEndIrrigation"-->
+<!--                android:layout_width="@dimen/_134sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:layout_marginEnd="@dimen/_10sdp"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:drawableEnd="@drawable/ic_date"-->
+<!--                android:focusable="false"-->
+<!--                android:focusableInTouchMode="false"-->
+<!--                android:hint="@string/dd_mm_yy"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textColorHint="#D3D3D3"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etEndIrrigationTime"-->
+<!--                android:layout_width="@dimen/_134sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:drawableEnd="@drawable/ic_timer"-->
+<!--                android:focusable="false"-->
+<!--                android:focusableInTouchMode="false"-->
+<!--                android:hint="@string/hh_mm_ss"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textColorHint="#D3D3D3"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_45sdp"-->
+<!--            android:layout_marginBottom="@dimen/_6sdp"-->
+<!--            android:gravity="start"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="@dimen/_5sdp"-->
+<!--            android:paddingStart="@dimen/_20sdp"-->
+<!--            android:paddingEnd="@dimen/_20sdp">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvNumOfDay"-->
+<!--                android:layout_width="@dimen/_140sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:text="@string/number_of_day"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etNumOfDay"-->
+<!--                android:layout_width="@dimen/_280sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:inputType="number"-->
+<!--                android:padding="@dimen/_6sdp"-->
+<!--                android:textSize="@dimen/_12ssp"-->
+<!--                tools:ignore="SpeakableTextPresentCheck" />-->
+
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_45sdp"-->
+<!--            android:layout_marginBottom="@dimen/_6sdp"-->
+<!--            android:gravity="start"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="@dimen/_5sdp"-->
+<!--            android:paddingStart="@dimen/_20sdp"-->
+<!--            android:paddingEnd="@dimen/_20sdp">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvIrrigationCycle"-->
+<!--                android:layout_width="@dimen/_140sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:text="@string/tvIrrigationCycle"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+
+<!--            <Spinner-->
+<!--                android:id="@+id/spIrrigationCycle"-->
+<!--                android:layout_width="@dimen/_280sdp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:background="@drawable/edit_text_bg"-->
+<!--                android:entries="@array/every"-->
+<!--                android:textSize="@dimen/_12ssp" />-->
+<!--        </LinearLayout>-->
+
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:gravity="end"-->
+<!--            android:orientation="horizontal">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvNext"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_gravity="center_vertical"-->
+<!--                android:layout_marginEnd="@dimen/_25sdp"-->
+<!--                android:drawableEnd="@drawable/ic_next"-->
+<!--                android:drawablePadding="@dimen/_14sdp"-->
+<!--                android:padding="@dimen/_20sdp"-->
+<!--                android:text="@string/next"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_15sdp" />-->
+<!--        </LinearLayout>-->
+
+
+<!--    </LinearLayout>-->
+</FrameLayout>

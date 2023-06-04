@@ -109,7 +109,7 @@ public class IrrigationTimeActivity extends BaseActivity {
                             Intent intent = new Intent(getBaseContext(), AddIrrigationProgramActivity.class);
                             intent.putExtra("source", "edit");
                             intent.putExtra("program",programList.get(position));
-                            intent.putExtra("programId",programList.get(position).getProgramId());
+                          //  intent.putExtra("programId",programList.get(position).getProgramId());
                             startActivity(intent);
                         }
                     });
