@@ -93,4 +93,13 @@ public class ProgramRepository {
     LiveData<List<Fertilizer>> getAllFertilizerByProgramID(long programID) {
         return fertilizerDAO.getAllFertilizerByProgramID(programID);
     }
+
+    void deleteAllFertilizerByProgramId(long programID) {
+        ProgramDatabase.databaseWriteExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                fertilizerDAO.deleteAllFertilizerByProgramId(programID);
+            }
+        });
+    }
 }
