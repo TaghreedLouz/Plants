@@ -12,7 +12,6 @@ public class Fertilizer {
     long id;
     String name;
     String quantity;
-
     long programID;
 
 

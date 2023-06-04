@@ -54,5 +54,8 @@
     <string name="tvAirValue">Air Value</string>
     <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
 
+    <string name="irrigation_program">Irrigation Programs</string>
+    <string name="crops_details">Crops Details</string>
+
 
 </resources>

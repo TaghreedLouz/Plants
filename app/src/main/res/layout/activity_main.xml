@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#C2FF7B"
+    android:background="@color/light_green"
     android:keepScreenOn="true"
     android:id="@+id/app"
     tools:context=".Activities.MainActivity">
