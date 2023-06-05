@@ -262,4 +262,14 @@ public class AddIrrigationProgramActivity extends BaseActivity implements Irriga
         binding.viewPager2.setCurrentItem(binding.viewPager2.getCurrentItem() + 1, false);
 
     }
+
+    @Override
+    public void onPreviousClick(Program program, String sourcePrevious) {
+        binding.viewPager2.setCurrentItem(binding.viewPager2.getCurrentItem() - 1, false);
+        if (sourcePrevious != null) {
+            if (sourcePrevious.equals("addPrevious")) {
+                model.deleteProgram(program);
+            }
+        }
+    }
 }

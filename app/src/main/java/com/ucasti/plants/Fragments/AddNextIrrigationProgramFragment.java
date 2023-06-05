@@ -1,8 +1,10 @@
 package com.ucasti.plants.Fragments;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -21,6 +23,7 @@ import com.ucasti.plants.Database.Fertilizer;
 import com.ucasti.plants.Database.Program;
 import com.ucasti.plants.Database.ProgramViewModel;
 import com.ucasti.plants.Listeneres.FertilizerListener;
+import com.ucasti.plants.Listeneres.IrrigationListener;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseFragment;
 import com.ucasti.plants.databinding.FragmentAddNextIrrigationProgramBinding;
@@ -55,6 +58,8 @@ public class AddNextIrrigationProgramFragment extends Fragment {
 
     Program program;
 
+    IrrigationListener listener;
+
 
     List<Fertilizer> fertilizerList;
 
@@ -64,6 +69,12 @@ public class AddNextIrrigationProgramFragment extends Fragment {
 
     public AddNextIrrigationProgramFragment() {
         // Required empty public constructor
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        listener = (IrrigationListener) context;
     }
 
     public static AddNextIrrigationProgramFragment
@@ -246,6 +257,18 @@ public class AddNextIrrigationProgramFragment extends Fragment {
                     }
                     getActivity().finish();
 
+                }
+            }
+        });
+
+        binding.tvPrevious.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Program program1 = new Program(programID,programName,startIrrigation,startIrrigationTime,endIrrigation,endIrrigationTime,numOfDay,irrigationCycle,null,null,null,null);
+                if (sourceNext.equals("addNext")){
+                    listener.onPreviousClick(program1,"addPrevious");
+                } else if (sourceNext.equals("editNext")) {
+                    listener.onPreviousClick(program1,"editPrevious");
                 }
             }
         });

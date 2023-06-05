@@ -8,4 +8,6 @@ public interface IrrigationListener {
                     String endIrrigation, String endIrrigationTime, String numOfDay, String irrigationCycle
             , String sourceNext, Program program);
 
+    void onPreviousClick(Program program,String sourcePrevious);
+
 }
