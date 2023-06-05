@@ -34,7 +34,7 @@
             android:exported="false" />
         <activity
             android:name=".Activities.AddIrrigationProgramActivity"
-            android:parentActivityName=".Activities.HomeActivity"
+            android:parentActivityName=".Activities.IrrigationTimeActivity"
             android:exported="true" />
         <activity
             android:name=".Activities.TimeAndDateActivity"
