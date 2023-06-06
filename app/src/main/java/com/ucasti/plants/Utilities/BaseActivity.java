@@ -1,11 +1,7 @@
 package com.ucasti.plants.Utilities;
 
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
+
 import android.view.Window;
 import android.view.WindowManager;
 
@@ -14,9 +10,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.ucasti.plants.Activities.AddNextIrrigationProgramActivity;
 import com.ucasti.plants.Database.ProgramViewModel;
-import com.ucasti.plants.R;
 
 public class BaseActivity extends AppCompatActivity {
 

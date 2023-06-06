@@ -31,24 +31,46 @@ public class HomeActivity extends BaseActivity {
                 //  startActivity(new Intent(getBaseContext(),TimeAndDateActivity.class));
             }
         });
-        binding.layIrrigationTime.setOnClickListener(new View.OnClickListener() {
+        binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
+            }
+        });
+        binding.layIrrigationProgram.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(getBaseContext(), IrrigationTimeActivity.class));
             }
         });
-
+        binding.layInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(),InfoActivity.class));
+            }
+        });
         binding.layMeasurements.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(getBaseContext(), MeasurementsActivity.class));
             }
         });
-
-        binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
+        binding.laySetting.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-             //   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
+                startActivity(new Intent(getBaseContext(), SettingActivity.class));
+            }
+        });
+        binding.layDataLogger.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(), DataLoggerActivity.class));
+            }
+        });
+        binding.layScada.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getBaseContext(), ScadaActivity.class));
             }
         });
 

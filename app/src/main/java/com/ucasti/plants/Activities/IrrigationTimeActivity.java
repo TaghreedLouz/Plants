@@ -99,7 +99,7 @@ public class IrrigationTimeActivity extends BaseActivity {
                             tvNumOfDay.append(" : " + program.getNumberOfDay());
                             tvIrrigationCycle.append(" : " + program.getIrrigationCycle());
                             tvQuantityOfWater.append(" : " + program.getQuantityOfWater());
-                            tvQuantityOfFertilizer.append(" : " + program.getQuantityOfFertilizer());
+                            tvQuantityOfFertilizer.append(" : " + program.getTemperature());
                             tvPH.append(" : " + program.getPh());
                             tvTC.append(" : " + program.getEc());
 
