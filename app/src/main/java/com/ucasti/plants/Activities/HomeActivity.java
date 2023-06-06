@@ -33,7 +33,7 @@ public class HomeActivity extends BaseActivity {
         binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
+                   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
             }
         });
         binding.layIrrigationProgram.setOnClickListener(new View.OnClickListener() {
