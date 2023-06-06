@@ -3,7 +3,7 @@
     <string name="app_name">Plants</string>
     <string name="tvTimeAndDate">التاريخ والوقت</string>
     <string name="tvCrops">المحصول</string>
-    <string name="tvIrrigation">مشروع الري</string>
+    <string name="tvIrrigation">برنامج الري</string>
     <string name="tvInfo">معلومات</string>
     <string name="tvMeasurements">قياسات</string>
     <string name="tvSettings">اعدادات</string>
@@ -45,6 +45,10 @@
     <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
     <string name="irrigation_program">مشاريع الري</string>
     <string name="crops_details">تفاصيل المحاصيل</string>
+    <string name="tvTemperature">درجة الحرارة</string>
+    <string name="Celsius">°C</string>
+    <string name="tvHumidity">الرطوبة</string>
+    <string name="etHumidityHint">%</string>
     <string name="temperature">Temperature</string>
     <string name="humidity">Humidity</string>
     <string name="npk">NPK</string>

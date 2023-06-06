@@ -115,41 +115,17 @@ public class AddIrrigationProgramFragment extends Fragment {
                                 startIrrigation, startIrrigationTime,
                                 endIrrigation, endIrrigationTime,
                                 numOfDay, irrigationCycle,
-                                "", "", "", "");
+                                "", "", "","", "");
                         long programID = model.insertProgram(program);
                         listener.onSendDate(programID,programName,startIrrigation,
                                 startIrrigationTime,endIrrigation,endIrrigationTime,numOfDay,irrigationCycle,"addNext",null);
-//                        Intent intent1 = new Intent(getActivity(), AddNextIrrigationProgramActivity.class);
-//                        intent1.putExtra("programID", programID);
-//                        intent1.putExtra("programName", programName);
-//                        intent1.putExtra("startIrrigation", startIrrigation);
-//                        intent1.putExtra("startIrrigationTime", startIrrigationTime);
-//                        intent1.putExtra("endIrrigation", endIrrigation);
-//                        intent1.putExtra("endIrrigationTime", endIrrigationTime);
-//                        intent1.putExtra("numOfDay", numOfDay);
-//                        intent1.putExtra("irrigationCycle", irrigationCycle);
-//                        intent1.putExtra("sourceNext", "addNext");
-//                        startActivity(intent1);
                     }
                     else if (intent.getStringExtra("source").equals("edit")) {
-//                        Intent intent1 = new Intent(getActivity(), AddNextIrrigationProgramActivity.class);
 
                         Program program = (Program) intent.getSerializableExtra("program");
 
                         listener.onSendDate(program.getProgramId(),programName,startIrrigation,
                                 startIrrigationTime,endIrrigation,endIrrigationTime,numOfDay,irrigationCycle,"editNext",program);
-//                        intent1.putExtra("programID", program.getProgramId());
-//                        intent1.putExtra("programName", programName);
-//                        intent1.putExtra("startIrrigation", startIrrigation);
-//                        intent1.putExtra("startIrrigationTime", startIrrigationTime);
-//                        intent1.putExtra("endIrrigation", endIrrigation);
-//                        intent1.putExtra("endIrrigationTime", endIrrigationTime);
-//                        intent1.putExtra("numOfDay", numOfDay);
-//                        intent1.putExtra("irrigationCycle", irrigationCycle);
-//                        intent1.putExtra("sourceNext", "editNext");
-//                        intent1.putExtra("program", program);
-//                        intent1.putExtra("programId", intent.getLongExtra("programId", -1));
-//                        startActivity(intent1);
                     }
 
                 }

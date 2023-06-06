@@ -134,8 +134,10 @@ public class AddNextIrrigationProgramFragment extends Fragment {
                     //عملية التعديل
                     if (program.getQuantityOfWater() != null)
                         binding.etAmountOfWater.setText(program.getQuantityOfWater());
-                    if (program.getQuantityOfFertilizer() != null)
-                        binding.etQuantityOfFertilizer.setText(program.getQuantityOfFertilizer());
+                    if (program.getTemperature() != null)
+                        binding.etTemperature.setText(program.getTemperature());
+                    if (program.getHumidity() != null)
+                        binding.etHumidity.setText(program.getHumidity());
                     if (program.getPh() != null)
                         binding.etPH.setText(program.getPh());
                     if (program.getEc() != null)
@@ -214,22 +216,25 @@ public class AddNextIrrigationProgramFragment extends Fragment {
                 if (sourceNext.equals("addNext")) {
 
                     String amountOfWater = binding.etAmountOfWater.getText().toString().trim();
-                    String quantityOfFertilizer = binding.etQuantityOfFertilizer.getText().toString().trim();
+                    String temperature = binding.etTemperature.getText().toString().trim();
+                    String humidity = binding.etHumidity.getText().toString().trim();
                     String ph = binding.etPH.getText().toString().trim();
                     String tc = binding.etTC.getText().toString().trim();
 
                     if (amountOfWater.isEmpty()) {
-                        binding.etAmountOfWater.setError("قم بملء هذا الحق");
-                    } else if (quantityOfFertilizer.isEmpty()) {
-                        binding.etQuantityOfFertilizer.setError("قم بملء هذا الحق");
+                        binding.etAmountOfWater.setError("قم بملء هذا الحقل");
+                    } else if (temperature.isEmpty()) {
+                        binding.etTemperature.setError("قم بملء هذا الحقل");
+                    } else if (humidity.isEmpty()) {
+                        binding.etHumidity.setError("قم بملء هذا الحقل");
                     } else if (ph.isEmpty()) {
-                        binding.etPH.setError("قم بملء هذا الحق");
+                        binding.etPH.setError("قم بملء هذا الحقل");
                     } else if (tc.isEmpty()) {
-                        binding.etTC.setError("قم بملء هذا الحق");
+                        binding.etTC.setError("قم بملء هذا الحقل");
                     } else {
                         Program program = new Program(programID, programName,
                                 startIrrigation, startIrrigationTime, endIrrigation, endIrrigationTime, numOfDay,
-                                irrigationCycle, amountOfWater, quantityOfFertilizer, ph, tc);
+                                irrigationCycle, amountOfWater, temperature, humidity, ph, tc);
                         updateProgram(program);
                         if (fertilizerList.size() > 0) {
                             for (int i = 0; i < fertilizerList.size(); i++) {
@@ -242,20 +247,36 @@ public class AddNextIrrigationProgramFragment extends Fragment {
 
                 } else if (sourceNext.equals("editNext")) {
 
-                    Program program = new Program(programID, programName,
-                            startIrrigation, startIrrigationTime, endIrrigation, endIrrigationTime, numOfDay,
-                            irrigationCycle, binding.etAmountOfWater.getText().toString().trim(), binding.etQuantityOfFertilizer.getText().toString().trim(),
-                            binding.etPH.getText().toString().trim(), binding.etTC.getText().toString().trim());
-                    updateProgram(program);
+                    String amountOfWater = binding.etAmountOfWater.getText().toString().trim();
+                    String temperature = binding.etTemperature.getText().toString().trim();
+                    String humidity = binding.etHumidity.getText().toString().trim();
+                    String ph = binding.etPH.getText().toString().trim();
+                    String tc = binding.etTC.getText().toString().trim();
 
-                    // Delete All fertilizers for program id
-                    model.deleteAllFertilizerByProgramId(programID);
-//                    model.insertFertilizer(fertilizerList.toArray(new Fertilizer[0]));
-                    for (int i = 0; i < fertilizerList.size(); i++) {
-                        Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
-                        addFertilizer(fertilizer);
+                    if (amountOfWater.isEmpty()) {
+                        binding.etAmountOfWater.setError("قم بملء هذا الحقل");
+                    } else if (temperature.isEmpty()) {
+                        binding.etTemperature.setError("قم بملء هذا الحقل");
+                    } else if (humidity.isEmpty()) {
+                        binding.etHumidity.setError("قم بملء هذا الحقل");
+                    } else if (ph.isEmpty()) {
+                        binding.etPH.setError("قم بملء هذا الحقل");
+                    } else if (tc.isEmpty()) {
+                        binding.etTC.setError("قم بملء هذا الحقل");
+                    } else {
+                        Program program = new Program(programID, programName,
+                                startIrrigation, startIrrigationTime, endIrrigation, endIrrigationTime, numOfDay,
+                                irrigationCycle, amountOfWater, temperature, humidity, ph, tc);
+                        updateProgram(program);
+                        // Delete All fertilizers for program id
+                        model.deleteAllFertilizerByProgramId(programID);
+                        //  model.insertFertilizer(fertilizerList.toArray(new Fertilizer[0]));
+                        for (int i = 0; i < fertilizerList.size(); i++) {
+                            Fertilizer fertilizer = new Fertilizer(fertilizerList.get(i).getName(), fertilizerList.get(i).getQuantity(), programID);
+                            addFertilizer(fertilizer);
+                        }
+                        getActivity().finish();
                     }
-                    getActivity().finish();
 
                 }
             }
@@ -264,11 +285,11 @@ public class AddNextIrrigationProgramFragment extends Fragment {
         binding.tvPrevious.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Program program1 = new Program(programID,programName,startIrrigation,startIrrigationTime,endIrrigation,endIrrigationTime,numOfDay,irrigationCycle,null,null,null,null);
-                if (sourceNext.equals("addNext")){
-                    listener.onPreviousClick(program1,"addPrevious");
+                Program program1 = new Program(programID, programName, startIrrigation, startIrrigationTime, endIrrigation, endIrrigationTime, numOfDay, irrigationCycle, null, null, null, null, null);
+                if (sourceNext.equals("addNext")) {
+                    listener.onPreviousClick(program1, "addPrevious");
                 } else if (sourceNext.equals("editNext")) {
-                    listener.onPreviousClick(program1,"editPrevious");
+                    listener.onPreviousClick(program1, "editPrevious");
                 }
             }
         });

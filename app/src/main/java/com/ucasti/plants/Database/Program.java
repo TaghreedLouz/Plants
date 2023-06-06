@@ -20,7 +20,10 @@ public class Program implements Serializable {
     String numberOfDay;
     String irrigationCycle;
     String quantityOfWater;
-    String quantityOfFertilizer;
+
+    String temperature;
+
+    String humidity;
     String ph;
     String ec;
 
@@ -33,7 +36,7 @@ public class Program implements Serializable {
 
     public Program(String name, String startIrrigation, String startIrrigationTime, String endIrrigation,
                    String endIrrigationTime, String numberOfDay, String irrigationCycle,
-                   String quantityOfWater, String quantityOfFertilizer, String ph, String ec) {
+                   String quantityOfWater, String temperature,String humidity, String ph, String ec) {
         this.name = name;
         this.startIrrigation = startIrrigation;
         this.startIrrigationTime = startIrrigationTime;
@@ -42,12 +45,15 @@ public class Program implements Serializable {
         this.numberOfDay = numberOfDay;
         this.irrigationCycle = irrigationCycle;
         this.quantityOfWater = quantityOfWater;
-        this.quantityOfFertilizer = quantityOfFertilizer;
+        this.temperature = temperature;
+        this.humidity = humidity;
         this.ph = ph;
         this.ec = ec;
     }
 
-    public Program(long programId, String name, String startIrrigation, String startIrrigationTime, String endIrrigation, String endIrrigationTime, String numberOfDay, String irrigationCycle, String quantityOfWater, String quantityOfFertilizer, String ph, String ec) {
+    public Program(long programId, String name, String startIrrigation, String startIrrigationTime,
+                   String endIrrigation, String endIrrigationTime, String numberOfDay, String irrigationCycle,
+                   String quantityOfWater, String temperature,String humidity, String ph, String ec) {
         this.programId = programId;
         this.name = name;
         this.startIrrigation = startIrrigation;
@@ -57,7 +63,8 @@ public class Program implements Serializable {
         this.numberOfDay = numberOfDay;
         this.irrigationCycle = irrigationCycle;
         this.quantityOfWater = quantityOfWater;
-        this.quantityOfFertilizer = quantityOfFertilizer;
+        this.temperature = temperature;
+        this.humidity = humidity;
         this.ph = ph;
         this.ec = ec;
     }
@@ -134,12 +141,20 @@ public class Program implements Serializable {
         this.quantityOfWater = quantityOfWater;
     }
 
-    public String getQuantityOfFertilizer() {
-        return quantityOfFertilizer;
+    public String getTemperature() {
+        return temperature;
     }
 
-    public void setQuantityOfFertilizer(String quantityOfFertilizer) {
-        this.quantityOfFertilizer = quantityOfFertilizer;
+    public void setTemperature(String temperature) {
+        this.temperature = temperature;
+    }
+
+    public String getHumidity() {
+        return humidity;
+    }
+
+    public void setHumidity(String humidity) {
+        this.humidity = humidity;
     }
 
     public String getPh() {

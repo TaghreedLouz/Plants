@@ -3,11 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.ucasti.plants">
 
-
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
-
 
     <application
         android:allowBackup="true"
@@ -19,27 +17,30 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Plants"
         tools:targetApi="31">
-
-
-
-
+        <activity
+            android:name=".Activities.ScadaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.DataLoggerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.InfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.SettingActivity"
+            android:exported="false" />
         <activity
             android:name=".Activities.MeasurementsActivity"
-            android:parentActivityName=".Activities.HomeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Activities.AddNextIrrigationProgramActivity"
-            android:parentActivityName=".Activities.AddIrrigationProgramActivity"
-
-            android:exported="false" />
+            android:exported="false"
+            android:parentActivityName=".Activities.HomeActivity" />
         <activity
             android:name=".Activities.AddIrrigationProgramActivity"
-            android:parentActivityName=".Activities.IrrigationTimeActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName=".Activities.IrrigationTimeActivity" />
         <activity
             android:name=".Activities.TimeAndDateActivity"
-            android:parentActivityName=".Activities.HomeActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:parentActivityName=".Activities.HomeActivity" />
         <activity
             android:name=".Activities.MainActivity"
             android:exported="true">
@@ -54,8 +55,8 @@
             android:exported="true" />
         <activity
             android:name=".Activities.IrrigationTimeActivity"
-            android:parentActivityName=".Activities.HomeActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:parentActivityName=".Activities.HomeActivity" />
     </application>
 
 </manifest>
