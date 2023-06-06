@@ -62,9 +62,13 @@
     <string name="Celsius">°C</string>
     <string name="tvHumidity">Humidity</string>
     <string name="etHumidityHint">%</string>
-    <string name="temperature">Temperature</string>
-    <string name="humidity">Humidity</string>
     <string name="npk">NPK</string>
+    <string name="tvTemperatureMin">Temperature Min</string>
+    <string name="tvTemperatureMax">Temperature Max</string>
+    <string name="tvHumidityMin">Humidity Min</string>
+    <string name="tvHumidityMax">Humidity Max</string>
+    <string name="tvTemperatureMargin">Temperature margin</string>
+    <string name="tvHumidityMargin">Humidity margin</string>
 
 
 </resources>
