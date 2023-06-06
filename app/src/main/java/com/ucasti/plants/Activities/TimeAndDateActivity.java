@@ -40,7 +40,7 @@ public class TimeAndDateActivity extends BaseActivity {
 
         // Make ActionBar transparent
         getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
-        SpannableString s = new SpannableString(getString(R.string.Measurements));
+        SpannableString s = new SpannableString(getString(R.string.tvTimeAndDate));
         s.setSpan(new ForegroundColorSpan(Color.parseColor("#3F9342")), 0, s.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         getSupportActionBar().setTitle(s);
         getSupportActionBar().setElevation(0);
@@ -60,16 +60,21 @@ public class TimeAndDateActivity extends BaseActivity {
 
 
 
-
-        // Get the current device time
-        String currentTime = getCurrentTime();
-
-        // Update the TextView with the current time
-        binding.tvTime.setText(currentTime);
-
-        binding.tvDate.setText(currentTime);
-
         binding.imgEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Settings.ACTION_DATE_SETTINGS));
+            }
+        });
+
+        binding.tvDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Settings.ACTION_DATE_SETTINGS));
+            }
+        });
+
+        binding.tvTime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(Settings.ACTION_DATE_SETTINGS));
@@ -242,8 +247,32 @@ public class TimeAndDateActivity extends BaseActivity {
 //            }
 //        });
     }
+    private String getCurrentDate() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        return sdf.format(new Date());
+    }
+
     private String getCurrentTime() {
-    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
-    return sdf.format(new Date());
-}
+        SimpleDateFormat sdf;
+        if (android.text.format.DateFormat.is24HourFormat(getApplicationContext())) {
+            sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
+        } else {
+            sdf = new SimpleDateFormat("hh:mm a", Locale.getDefault());
+        }
+        return sdf.format(new Date());
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Get the current device date and time
+        String currentDate = getCurrentDate();
+        String currentTime = getCurrentTime();
+
+        // Update the date and time in the respective TextViews
+        binding.tvDate.setText(currentDate);
+        binding.tvTime.setText(currentTime);
+    }
 }

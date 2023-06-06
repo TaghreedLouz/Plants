@@ -18,9 +18,8 @@ public class HomeActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityHomeBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
         getSupportActionBar().hide();
+        setContentView(binding.getRoot());
 
         binding.layTimeAndDate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -34,7 +33,7 @@ public class HomeActivity extends BaseActivity {
         binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
+                   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
             }
         });
         binding.layIrrigationProgram.setOnClickListener(new View.OnClickListener() {
