@@ -11,10 +11,8 @@ import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
-import android.view.Window;
-import android.view.WindowManager;
 
-import com.ucasti.plants.Adapters.FertilizerValuesAdapter;
+import com.ucasti.plants.Adapters.MeasurementsValuesAdapter;
 import com.ucasti.plants.Adapters.FlowRateFertilizerAdapter;
 import com.ucasti.plants.Adapters.FlowRateQuantityAdapter;
 import com.ucasti.plants.Database.Fertilizer;
@@ -27,7 +25,7 @@ import java.util.ArrayList;
 public class MeasurementsActivity extends BaseActivity {
 
     FlowRateQuantityAdapter flowRateQuantityAdapter;
-    FertilizerValuesAdapter fertilizerValuesAdapter;
+    MeasurementsValuesAdapter fertilizerValuesAdapter;
     FlowRateFertilizerAdapter flowRateFertilizerAdapter;
     ActivityMeasurementsBinding binding;
 
@@ -75,7 +73,7 @@ public class MeasurementsActivity extends BaseActivity {
         flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 3","20",1));
         flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 4","48",1));
 
-        fertilizerValuesAdapter = new FertilizerValuesAdapter(fertilizerValuesList);
+        fertilizerValuesAdapter = new MeasurementsValuesAdapter(fertilizerValuesList);
         binding.rvFertilizerValues.setAdapter(fertilizerValuesAdapter);
         binding.rvFertilizerValues.setLayoutManager(new LinearLayoutManager(MeasurementsActivity.this, RecyclerView.VERTICAL, false));
 
