@@ -18,9 +18,8 @@ public class HomeActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityHomeBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
         getSupportActionBar().hide();
+        setContentView(binding.getRoot());
 
         binding.layTimeAndDate.setOnClickListener(new View.OnClickListener() {
             @Override
