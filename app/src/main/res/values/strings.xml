@@ -2,7 +2,7 @@
     <string name="app_name">Plants</string>
     <string name="tvTimeAndDate">Time and Date</string>
     <string name="tvCrops">Crops</string>
-    <string name="tvIrrigation">Irrigation time</string>
+    <string name="tvIrrigation">Irrigation program</string>
     <string name="tvInfo">Info</string>
     <string name="tvMeasurements">Measurements</string>
     <string name="tvSettings">Settings</string>
@@ -52,13 +52,16 @@
     <string name="Measurements">Measurements</string>
     <string name="main_pump">Main Pump</string>
     <string name="fertilizer_pump">Fertilizer Pump</string>
-    <string name="tvAirValue">Air Value</string>
+    <string name="tvAirValve">Air Valve</string>
     <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="irrigation_program">Irrigation Programs</string>
     <string name="crops_details">Crops Details</string>
+    <string name="temperature">Temperature</string>
+    <string name="humidity">Humidity</string>
+    <string name="npk">NPK</string>
 
 
 </resources>

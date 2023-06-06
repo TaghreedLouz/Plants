@@ -11,10 +11,8 @@ import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
-import android.view.Window;
-import android.view.WindowManager;
 
-import com.ucasti.plants.Adapters.FertilizerValuesAdapter;
+import com.ucasti.plants.Adapters.MeasurementsValuesAdapter;
 import com.ucasti.plants.Adapters.FlowRateFertilizerAdapter;
 import com.ucasti.plants.Adapters.FlowRateQuantityAdapter;
 import com.ucasti.plants.Database.Fertilizer;
@@ -27,7 +25,7 @@ import java.util.ArrayList;
 public class MeasurementsActivity extends BaseActivity {
 
     FlowRateQuantityAdapter flowRateQuantityAdapter;
-    FertilizerValuesAdapter fertilizerValuesAdapter;
+    MeasurementsValuesAdapter fertilizerValuesAdapter;
     FlowRateFertilizerAdapter flowRateFertilizerAdapter;
     ActivityMeasurementsBinding binding;
 
@@ -63,17 +61,19 @@ public class MeasurementsActivity extends BaseActivity {
         flowRateQuantityList = new ArrayList<>();
         flowRateFertilizerList = new ArrayList<>();
 
-        fertilizerValuesList.add(new Fertilizer("oxygen","22 TC",1));
-        fertilizerValuesList.add(new Fertilizer("TC","33 TC",1));
+        fertilizerValuesList.add(new Fertilizer("fertilizer 1","22",1));
+        fertilizerValuesList.add(new Fertilizer("fertilizer 2","33 ",1));
+        fertilizerValuesList.add(new Fertilizer("fertilizer 3","51 ",1));
 
-        flowRateQuantityList.add(new Fertilizer("oxygen222","22 TC",1));
-        flowRateQuantityList.add(new Fertilizer("TC222","33 TC",1));
+        flowRateQuantityList.add(new Fertilizer("flowRateQuantity 1","22",1));
+        flowRateQuantityList.add(new Fertilizer("flowRateQuantity 2","33",1));
 
-        flowRateFertilizerList.add(new Fertilizer("oxygen333","22 TC",1));
-        flowRateFertilizerList.add(new Fertilizer("TC33","33 TC",1));
+        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 1","56",1));
+        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 2","35",1));
+        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 3","20",1));
+        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 4","48",1));
 
-
-        fertilizerValuesAdapter = new FertilizerValuesAdapter(fertilizerValuesList);
+        fertilizerValuesAdapter = new MeasurementsValuesAdapter(fertilizerValuesList);
         binding.rvFertilizerValues.setAdapter(fertilizerValuesAdapter);
         binding.rvFertilizerValues.setLayoutManager(new LinearLayoutManager(MeasurementsActivity.this, RecyclerView.VERTICAL, false));
 

@@ -45,11 +45,78 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvMainPump"
+                            android:id="@+id/tvFlowRateMainWaterLine"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/main_pump"
+                            android:text="@string/flow_rate_main_water_line"
+                            android:textSize="@dimen/_12ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFlowRateMainWaterLineValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="0 l/m"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFlowRateMainWaterLineLiter"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0 L"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFlowRateFertilizer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:listitem="@layout/item_fertilizer_measurements"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFlowRateQuantity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:listitem="@layout/item_fertilizer_measurements"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFertilizerValues"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:listitem="@layout/item_fertilizer_measurements"/>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_12sdp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvTemperature"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/temperature"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
@@ -70,11 +137,11 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvFertilizerPump"
+                            android:id="@+id/tvHumidity"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/fertilizer_pump"
+                            android:text="@string/humidity"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
@@ -86,12 +153,6 @@
                             android:text="0"
                             android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFertilizerValues"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
 
 
                     <LinearLayout
@@ -106,11 +167,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/tvAirValue"
+                            android:text="@string/tvAirValve"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
-                            android:id="@+id/tvAirValue"
+                            android:id="@+id/tvAirValve"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
@@ -177,15 +238,6 @@
 
 
 
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="@dimen/_12sdp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -194,40 +246,31 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvFlowRateMainWaterLine"
+                            android:id="@+id/tvNPK"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/flow_rate_main_water_line"
+                            android:text="@string/npk"
                             android:textSize="@dimen/_12ssp" />
 
 
                         <TextView
-                            android:id="@+id/tvFlowRateMainWaterLineValue"
+                            android:id="@+id/tvNPKValue"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
                             android:gravity="center"
-                            android:text="0 TC"
+                            android:text="0 NPK"
                             android:textSize="@dimen/_10ssp" />
 
 
                     </LinearLayout>
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFlowRateFertilizer"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFlowRateQuantity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
 
 
                 </LinearLayout>
+
+
 
             </LinearLayout>
 
