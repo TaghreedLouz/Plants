@@ -41,7 +41,7 @@
     <string name="Measurements">قياسات</string>
     <string name="main_pump">المضخة الرئيسية</string>
     <string name="fertilizer_pump">مضخة السماد</string>
-    <string name="tvAirValue">Air Value</string>
+    <string name="tvAirValve">Air Valve</string>
     <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
     <string name="irrigation_program">مشاريع الري</string>
     <string name="crops_details">تفاصيل المحاصيل</string>
@@ -49,6 +49,9 @@
     <string name="Celsius">°C</string>
     <string name="tvHumidity">الرطوبة</string>
     <string name="etHumidityHint">%</string>
+    <string name="temperature">Temperature</string>
+    <string name="humidity">Humidity</string>
+    <string name="npk">NPK</string>
 
 
     <string-array name="every">
