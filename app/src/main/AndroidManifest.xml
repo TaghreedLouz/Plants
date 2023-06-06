@@ -61,6 +61,10 @@
             android:name=".Activities.IrrigationTimeActivity"
             android:exported="true"
             android:parentActivityName=".Activities.HomeActivity" />
+        <activity
+            android:name=".Activities.CropsDetailsActivity"
+            android:exported="true"
+            android:parentActivityName=".Activities.HomeActivity" />
     </application>
 
 </manifest>
