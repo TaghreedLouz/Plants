@@ -12,11 +12,11 @@ import com.ucasti.plants.databinding.ItemFertilizerMeasurementsBinding;
 
 import java.util.List;
 
-public class FertilizerValuesAdapter extends RecyclerView.Adapter<FertilizerValuesAdapter.MeasurementsHolder> {
+public class MeasurementsValuesAdapter extends RecyclerView.Adapter<MeasurementsValuesAdapter.MeasurementsHolder> {
 
     List<Fertilizer> fertilizerValuesList;
 
-    public FertilizerValuesAdapter(List<Fertilizer> fertilizerValuesList) {
+    public MeasurementsValuesAdapter(List<Fertilizer> fertilizerValuesList) {
         this.fertilizerValuesList = fertilizerValuesList;
     }
 
@@ -24,7 +24,7 @@ public class FertilizerValuesAdapter extends RecyclerView.Adapter<FertilizerValu
     @Override
     public MeasurementsHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         ItemFertilizerMeasurementsBinding binding = ItemFertilizerMeasurementsBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        return new FertilizerValuesAdapter.MeasurementsHolder(binding);
+        return new MeasurementsValuesAdapter.MeasurementsHolder(binding);
     }
     @Override
     public void onBindViewHolder(@NonNull MeasurementsHolder holder, int position) {
@@ -33,7 +33,8 @@ public class FertilizerValuesAdapter extends RecyclerView.Adapter<FertilizerValu
         if (fertilizerValuesList.size() != 0 && fertilizerValuesList != null) {
 
             holder.name.setText(fertilizerValuesList.get(pos).getName());
-            holder.value.setText(fertilizerValuesList.get(pos).getQuantity());
+            holder.value.setText(fertilizerValuesList.get(pos).getQuantity()+" l/m");
+            holder.liter.setText(fertilizerValuesList.get(pos).getQuantity()+" l");
 
         }
     }
@@ -44,12 +45,14 @@ public class FertilizerValuesAdapter extends RecyclerView.Adapter<FertilizerValu
     }
 
     class MeasurementsHolder extends RecyclerView.ViewHolder {
-        TextView name, value;
+        TextView name, value, liter;
 
         public MeasurementsHolder(@NonNull ItemFertilizerMeasurementsBinding binding) {
             super(binding.getRoot());
             name = binding.tvFertilizerPump;
             value = binding.tvFertilizerPumpValue;
+            liter = binding.tvFertilizerPumpLiter;
+
         }
     }
 }

@@ -26,9 +26,9 @@ public class HomeActivity extends BaseActivity {
             @Override
             public void onClick(View view) {
 
-                startActivity(new Intent(Settings.ACTION_DATE_SETTINGS));
 
-                //  startActivity(new Intent(getBaseContext(),TimeAndDateActivity.class));
+
+                 startActivity(new Intent(getBaseContext(),TimeAndDateActivity.class));
             }
         });
         binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
