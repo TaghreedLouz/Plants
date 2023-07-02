@@ -255,13 +255,33 @@
 
 
                         <TextView
-                            android:id="@+id/tvNPKValue"
+                            android:id="@+id/tvNValue"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
                             android:gravity="center"
-                            android:text="0 NPK"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:text="0 N"
                             android:textSize="@dimen/_10ssp" />
+
+                        <TextView
+                            android:id="@+id/tvPValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:text="0 P"
+                            android:textSize="@dimen/_10ssp" />
+                        <TextView
+                            android:id="@+id/tvKValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0 K"
+                            android:textSize="@dimen/_10ssp" />
+
 
 
                     </LinearLayout>
