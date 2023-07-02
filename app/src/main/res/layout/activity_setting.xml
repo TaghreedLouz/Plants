@@ -18,37 +18,16 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <Switch
-            android:id="@+id/swMainPump"
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_8sdp"
-            android:text="@string/main_pump"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_12ssp" />
+            android:backgroundTint="@color/light_green" />
 
-        <Switch
-            android:id="@+id/swFertiPump"
+        <androidx.viewpager2.widget.ViewPager2
+           android:id="@+id/viewPager2"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_8sdp"
-            android:text="@string/fertilizer_pump"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_12ssp" />
-
-        <Switch
-            android:id="@+id/swAriValve"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_8sdp"
-            android:text="@string/tvAirValve"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_12ssp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_8sdp" />
+            android:layout_height="match_parent" />
     </LinearLayout>
 
     <LinearLayout
@@ -61,6 +40,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/_9sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -160,6 +140,7 @@
                 android:text="0"
                 android:textSize="@dimen/_10ssp" />
         </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -185,6 +166,7 @@
                 android:text="0"
                 android:textSize="@dimen/_10ssp" />
         </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -57,6 +57,9 @@
     <string name="tvHumidityMax">أعلى درجة رطوبة</string>
     <string name="tvTemperatureMargin">هامش درجة الحرارة</string>
     <string name="tvHumidityMargin">هامش الرطوبة</string>
+    <string name="tvFertilizerValve1">صمام السماد 1</string>
+    .    <string name="tvFertilizerValve2">صمام السماد 2</string>
+    <string name="tvFertilizerValve3">صمام السماد 3</string>
 
     <string-array name="every">
         <item>"كل يوم"</item>
@@ -68,5 +71,8 @@
         <item>"نيتروجين"</item>
         <item>"الفوسفور"</item>
     </string-array>
+
+    <string name="manual">يدوي</string>
+    <string name="automatic">تلقائي</string>
 
 </resources>
