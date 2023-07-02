@@ -58,6 +58,13 @@ public class TimeAndDateActivity extends BaseActivity {
         Context context = getApplicationContext();
         Resources resources = context.getResources();
 
+        // Get the current device date and time
+        String currentDate = getCurrentDate();
+        String currentTime = getCurrentTime();
+
+        // Update the date and time in the respective TextViews
+        binding.tvDate.setText(currentDate);
+        binding.tvTime.setText(currentTime);
 
 
         binding.imgEdit.setOnClickListener(new View.OnClickListener() {
