@@ -8,8 +8,6 @@ import android.view.View;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.databinding.ActivityHomeBinding;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 public class HomeActivity extends BaseActivity {
     ActivityHomeBinding binding;

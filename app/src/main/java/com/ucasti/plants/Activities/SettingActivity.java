@@ -1,6 +1,8 @@
 package com.ucasti.plants.Activities;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
 import android.graphics.Color;
 import android.graphics.PorterDuff;
@@ -11,8 +13,14 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
+import com.ucasti.plants.Adapters.SettingAdapter;
+import com.ucasti.plants.Fragments.TabsFragment;
 import com.ucasti.plants.R;
 import com.ucasti.plants.databinding.ActivitySettingBinding;
+
+import java.util.ArrayList;
 
 public class SettingActivity extends AppCompatActivity {
     ActivitySettingBinding binding;
@@ -34,6 +42,23 @@ public class SettingActivity extends AppCompatActivity {
         getSupportActionBar().setHomeAsUpIndicator(backArrow);
         setContentView(binding.getRoot());
 
+        ArrayList<String> tabs = new ArrayList<>();
+        tabs.add(getString(R.string.manual));
+        tabs.add(getString(R.string.automatic));
+
+        ArrayList<Fragment> fragments = new ArrayList<>();
+        fragments.add(TabsFragment.newInstance("manual"));
+        fragments.add(TabsFragment.newInstance("automatic"));
+
+        SettingAdapter settingAdapter = new SettingAdapter(this,fragments);
+        binding.viewPager2.setAdapter(settingAdapter);
+        new TabLayoutMediator(binding.tab, binding.viewPager2, new TabLayoutMediator.TabConfigurationStrategy() {
+            @Override
+            public void onConfigureTab(@NonNull TabLayout.Tab tab, int position) {
+                tab.setText(tabs.get(position));
+
+            }
+        }).attach();
 
     }
 }

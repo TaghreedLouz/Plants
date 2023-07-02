@@ -12,16 +12,17 @@ import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 
 import com.ucasti.plants.R;
+import com.ucasti.plants.databinding.ActivityScadaBinding;
 import com.ucasti.plants.databinding.ActivitySettingBinding;
 
 public class ScadaActivity extends AppCompatActivity {
 
-    ActivitySettingBinding binding;
+    ActivityScadaBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = ActivitySettingBinding.inflate(getLayoutInflater());
+        binding = ActivityScadaBinding.inflate(getLayoutInflater());
         // Make ActionBar transparent
         getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
         SpannableString s = new SpannableString(getString(R.string.tvScada));

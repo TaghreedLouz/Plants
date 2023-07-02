@@ -70,5 +70,11 @@
     <string name="tvTemperatureMargin">Temperature margin</string>
     <string name="tvHumidityMargin">Humidity margin</string>
 
+    <string name="tvFertilizerValve1">Fertilizer Valve1</string>
+    <string name="tvFertilizerValve2">Fertilizer Valve2</string>
+    <string name="tvFertilizerValve3">Fertilizer Valve3</string>
+    <string name="manual">manual</string>
+    <string name="automatic">automatic</string>
+
 
 </resources>
