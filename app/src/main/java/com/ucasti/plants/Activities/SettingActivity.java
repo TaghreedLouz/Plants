@@ -30,16 +30,16 @@ public class SettingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySettingBinding.inflate(getLayoutInflater());
         // Make ActionBar transparent
-        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
-        SpannableString s = new SpannableString(getString(R.string.tvSettings));
-        s.setSpan(new ForegroundColorSpan(Color.parseColor("#3F9342")), 0, s.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        getSupportActionBar().setTitle(s);
-        getSupportActionBar().setElevation(0);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
-        Drawable backArrow = getResources().getDrawable(R.drawable.ic_arrow_back);
-        backArrow.setColorFilter(getResources().getColor(R.color.green), PorterDuff.Mode.SRC_ATOP);
-        getSupportActionBar().setHomeAsUpIndicator(backArrow);
+//        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
+//        SpannableString s = new SpannableString(getString(R.string.tvSettings));
+//        s.setSpan(new ForegroundColorSpan(Color.parseColor("#3F9342")), 0, s.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//        getSupportActionBar().setTitle(s);
+//        getSupportActionBar().setElevation(0);
+//        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+//
+//        Drawable backArrow = getResources().getDrawable(R.drawable.ic_arrow_back);
+//        backArrow.setColorFilter(getResources().getColor(R.color.green), PorterDuff.Mode.SRC_ATOP);
+//        getSupportActionBar().setHomeAsUpIndicator(backArrow);
         setContentView(binding.getRoot());
 
         ArrayList<String> tabs = new ArrayList<>();

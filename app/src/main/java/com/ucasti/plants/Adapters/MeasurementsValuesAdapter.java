@@ -33,7 +33,7 @@ public class MeasurementsValuesAdapter extends RecyclerView.Adapter<Measurements
         if (fertilizerValuesList.size() != 0 && fertilizerValuesList != null) {
 
             holder.name.setText(fertilizerValuesList.get(pos).getName());
-            holder.value.setText(fertilizerValuesList.get(pos).getQuantity()+" l/m");
+        //    holder.value.setText(fertilizerValuesList.get(pos).getQuantity()+" l/m");
             holder.liter.setText(fertilizerValuesList.get(pos).getQuantity()+" l");
 
         }
@@ -50,7 +50,7 @@ public class MeasurementsValuesAdapter extends RecyclerView.Adapter<Measurements
         public MeasurementsHolder(@NonNull ItemFertilizerMeasurementsBinding binding) {
             super(binding.getRoot());
             name = binding.tvFertilizerPump;
-            value = binding.tvFertilizerPumpValue;
+//            value = binding.tvFertilizerPumpValue;
             liter = binding.tvFertilizerPumpLiter;
 
         }

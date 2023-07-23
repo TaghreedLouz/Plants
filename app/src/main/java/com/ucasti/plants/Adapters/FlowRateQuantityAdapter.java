@@ -33,9 +33,9 @@ public class FlowRateQuantityAdapter extends RecyclerView.Adapter<FlowRateQuanti
         int pos = position;
         if (flowRateQuantityList.size() != 0 && flowRateQuantityList != null) {
 
-            holder.name.setText(flowRateQuantityList.get(pos).getName());
-            holder.value.setText(flowRateQuantityList.get(pos).getQuantity()+" l/m");
-            holder.liter.setText(flowRateQuantityList.get(pos).getQuantity()+" L");
+//            holder.name.setText(flowRateQuantityList.get(pos).getName());
+//            holder.value.setText(flowRateQuantityList.get(pos).getQuantity()+" l/m");
+//            holder.liter.setText(flowRateQuantityList.get(pos).getQuantity()+" L");
 
 
         }
@@ -54,8 +54,8 @@ public class FlowRateQuantityAdapter extends RecyclerView.Adapter<FlowRateQuanti
         public MeasurementsHolder(@NonNull ItemFertilizerMeasurementsBinding binding) {
             super(binding.getRoot());
             name = binding.tvFertilizerPump;
-            value = binding.tvFertilizerPumpValue;
-            liter = binding.tvFertilizerPumpLiter;
+//            value = binding.tvFertilizerPumpValue;
+//            liter = binding.tvFertilizerPumpLiter;
         }
     }
 }
