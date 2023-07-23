@@ -15,7 +15,7 @@
             android:textSize="@dimen/_12ssp" />
 
         <TextView
-            android:id="@+id/tvFertilizerPumpValue"
+            android:id="@+id/tvHumidityValue"
             android:layout_width="@dimen/_45sdp"
             android:layout_height="@dimen/_20sdp"
             android:background="@drawable/button_bg"

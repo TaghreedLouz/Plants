@@ -18,7 +18,7 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
-        getSupportActionBar().hide();
+//        getSupportActionBar().hide();
         setContentView(binding.getRoot());
 
         new Handler().postDelayed(new Runnable() {

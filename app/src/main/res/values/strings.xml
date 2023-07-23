@@ -75,6 +75,8 @@
     <string name="tvFertilizerValve3">Fertilizer Valve3</string>
     <string name="manual">manual</string>
     <string name="automatic">automatic</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>
