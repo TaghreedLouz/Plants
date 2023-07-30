@@ -38,6 +38,7 @@ import com.ucasti.plants.BuildConfig;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.CustomProber;
 import com.ucasti.plants.Utilities.HexDump;
+import com.ucasti.plants.Utilities.Plants;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -87,6 +88,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
         setHasOptionsMenu(true);
         setRetainInstance(true);
         deviceId = getArguments().getInt("device");
+        Plants.device_id = deviceId;
         portNum = getArguments().getInt("port");
         baudRate = getArguments().getInt("baud");
         withIoManager = getArguments().getBoolean("withIoManager");

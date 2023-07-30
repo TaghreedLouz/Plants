@@ -25,6 +25,7 @@ import com.hoho.android.usbserial.driver.UsbSerialDriver;
 import com.hoho.android.usbserial.driver.UsbSerialProber;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.CustomProber;
+import com.ucasti.plants.Utilities.Plants;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -160,6 +161,8 @@ public class DevicesFragment extends ListFragment {
             Toast.makeText(requireContext(), item.port+"", Toast.LENGTH_SHORT).show();
             args.putInt("baud", baudRate);
             args.putBoolean("withIoManager", withIoManager);
+            Plants.withIoManager = withIoManager;
+
             Fragment fragment = new TerminalFragment();
             fragment.setArguments(args);
             getFragmentManager().beginTransaction().replace(R.id.fragment, fragment, "terminal").addToBackStack(null).commit();

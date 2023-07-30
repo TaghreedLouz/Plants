@@ -41,6 +41,7 @@ import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.Utilities.CustomProber;
 import com.ucasti.plants.Utilities.HexDump;
+import com.ucasti.plants.Utilities.Plants;
 import com.ucasti.plants.databinding.ActivityMeasurementsBinding;
 
 import java.io.IOException;
@@ -138,10 +139,14 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
 //            read();
 
+//        controlLines = new TerminalFragment.ControlLines(view);
 
-        binding.tvTemperature.setOnClickListener(v -> read());
-
-
+//        binding.tvTemperature.setOnClickListener(v -> read());
+        if(withIoManager) {
+//            receiveBtn.setVisibility(View.GONE);
+        } else {
+            binding.tvTemperature.setOnClickListener(v -> read());
+        }
     }
 
     private void read() {
@@ -163,7 +168,7 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
     private void disconnect() {
         connected = false;
-        controlLines.stop();
+//         controlLines.stop();
         if (usbIoManager != null) {
             usbIoManager.setListener(null);
             usbIoManager.stop();
@@ -179,21 +184,23 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
     public void status(String str) {
         SpannableStringBuilder spn = new SpannableStringBuilder(str + '\n');
         spn.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.teal_700)), 0, spn.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-//        receiveText.append(spn);
+        binding.tvPH.setText(spn);
     }
 
     private void receive(byte[] data) {
         SpannableStringBuilder spn = new SpannableStringBuilder();
-//        spn.append("receive " + data.length + " bytes\n");
+        spn.append("receive " + data.length + " bytes\n");
         if (data.length > 0) {
-            List<String> packets = HexDump.parseHexPackage(data);
-            binding.tvTemperatureValue.setText(packets.get(0));
-            binding.tvHumidityValue.setText(packets.get(1));
+//            List<String> packets = HexDump.parseHexPackage(data);
+//            binding.tvTemperatureValue.setText(packets.get(0));
+//            binding.tvHumidityValue.setText(packets.get(1));
+            spn.append(HexDump.dumpHexString(data)).append("\n");
+
         } else {
             Toast.makeText(this, "aaaaaaaaaaaaaa", Toast.LENGTH_SHORT).show();
         }
 //            spn.append(HexDump.dumpHexString(data)).append("\n");
-//        receiveText.append(spn);
+        binding.tvTc.append(spn);
     }
 
     class ControlLines {
@@ -291,7 +298,8 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         UsbDevice device = null;
         UsbManager usbManager = (UsbManager) this.getSystemService(Context.USB_SERVICE);
         for (UsbDevice v : usbManager.getDeviceList().values())
-            if (v.getDeviceId() == device.getDeviceId())
+            if (v.getDeviceId() ==
+                    Plants.device_id)
                 device = v;
         if (device == null) {
             status("connection failed: device not found");
@@ -335,8 +343,11 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
             }
             status("connected");
             connected = true;
-            controlLines.start();
+            Toast.makeText(this, connected+"", Toast.LENGTH_SHORT).show();
+
+//            controlLines.start();
         } catch (Exception e) {
+            Toast.makeText(this, "aa "+e.getMessage(), Toast.LENGTH_SHORT).show();
             status("connection failed: " + e.getMessage());
             disconnect();
         }
