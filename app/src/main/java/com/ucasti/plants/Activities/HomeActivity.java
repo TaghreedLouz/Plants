@@ -1,11 +1,16 @@
 package com.ucasti.plants.Activities;
 
+import android.content.Context;
 import android.content.Intent;
+import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.Toast;
 
 import com.ucasti.plants.Utilities.BaseActivity;
+import com.ucasti.plants.Utilities.Plants;
 import com.ucasti.plants.databinding.ActivityHomeBinding;
 
 
@@ -19,19 +24,25 @@ public class HomeActivity extends BaseActivity {
 //        getSupportActionBar().hide();
         setContentView(binding.getRoot());
 
+//        UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
+//        UsbDevice device = (UsbDevice) usbManager.getDeviceList().values();
+//        int deviceDeviceId = device.getDeviceId();
+//        Toast.makeText(this, device + " ddd", Toast.LENGTH_SHORT).show();
+//        Toast.makeText(this, deviceDeviceId + " d id", Toast.LENGTH_SHORT).show();
+//        Plants.device_id = deviceDeviceId;
+
         binding.layTimeAndDate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
 
-
-                 startActivity(new Intent(getBaseContext(),TimeAndDateActivity.class));
+                startActivity(new Intent(getBaseContext(), TimeAndDateActivity.class));
             }
         });
         binding.layCropsDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                   startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
+                startActivity(new Intent(getBaseContext(), CropsDetailsActivity.class));
             }
         });
         binding.layIrrigationProgram.setOnClickListener(new View.OnClickListener() {
@@ -43,7 +54,7 @@ public class HomeActivity extends BaseActivity {
         binding.layInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(getBaseContext(),InfoActivity.class));
+                startActivity(new Intent(getBaseContext(), InfoActivity.class));
             }
         });
         binding.layMeasurements.setOnClickListener(new View.OnClickListener() {

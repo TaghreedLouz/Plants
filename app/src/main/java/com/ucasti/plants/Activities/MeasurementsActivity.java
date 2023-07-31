@@ -23,6 +23,7 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 import android.widget.ToggleButton;
@@ -82,6 +83,17 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMeasurementsBinding.inflate(getLayoutInflater());
+//        SerialInputOutputManager.Listener  listener = new SerialInputOutputManager.Listener() {
+//            @Override
+//            public void onNewData(byte[] data) {
+//                Log.d("myAppendingTesting", "onNewData: 22");
+//            }
+//
+//            @Override
+//            public void onRunError(Exception e) {
+//
+//            }
+//        };
         // Make ActionBar transparent
 //        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
 //        SpannableString s = new SpannableString(getString(R.string.Measurements));
@@ -139,7 +151,7 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
 //            read();
 
-//        controlLines = new TerminalFragment.ControlLines(view);
+        controlLines = new ControlLines();
 
 //        binding.tvTemperature.setOnClickListener(v -> read());
         if(withIoManager) {
@@ -168,7 +180,7 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
     private void disconnect() {
         connected = false;
-//         controlLines.stop();
+         controlLines.stop();
         if (usbIoManager != null) {
             usbIoManager.setListener(null);
             usbIoManager.stop();
@@ -190,14 +202,15 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
     private void receive(byte[] data) {
         SpannableStringBuilder spn = new SpannableStringBuilder();
         spn.append("receive " + data.length + " bytes\n");
+        Log.d("myAppendingTesting", "receive: ");
         if (data.length > 0) {
 //            List<String> packets = HexDump.parseHexPackage(data);
 //            binding.tvTemperatureValue.setText(packets.get(0));
 //            binding.tvHumidityValue.setText(packets.get(1));
             spn.append(HexDump.dumpHexString(data)).append("\n");
-
+            binding.tvTc.append(spn);
         } else {
-            Toast.makeText(this, "aaaaaaaaaaaaaa", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "no data", Toast.LENGTH_SHORT).show();
         }
 //            spn.append(HexDump.dumpHexString(data)).append("\n");
         binding.tvTc.append(spn);
@@ -262,14 +275,18 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         void start() {
             if (!connected)
                 return;
-            //                EnumSet<UsbSerialPort.ControlLine> controlLines = usbSerialPort.getSupportedControlLines();
+            try {
+                EnumSet<UsbSerialPort.ControlLine> controlLines = usbSerialPort.getSupportedControlLines();
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.RTS)) rtsBtn.setVisibility(View.INVISIBLE);
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.CTS)) ctsBtn.setVisibility(View.INVISIBLE);
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.DTR)) dtrBtn.setVisibility(View.INVISIBLE);
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.DSR)) dsrBtn.setVisibility(View.INVISIBLE);
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.CD))   cdBtn.setVisibility(View.INVISIBLE);
 //                if (!controlLines.contains(UsbSerialPort.ControlLine.RI))   riBtn.setVisibility(View.INVISIBLE);
-            run();
+                run();
+            } catch (IOException e) {
+                Toast.makeText(MeasurementsActivity.this, "getSupportedControlLines() failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         }
 
         void stop() {
@@ -283,20 +300,32 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         }
     }
 
+    // TODO: 7/31/2023 the problem is in this method and could be from the reciver  
     @Override
     public void onNewData(byte[] data) {
+        Log.d("myAppendingTesting", "onNewData: ");
 
+//        read();
+//        Toast.makeText(this, "new data here", Toast.LENGTH_SHORT).show();
+        mainLooper.post(() -> {
+            receive(data);
+        });
     }
 
     @Override
     public void onRunError(Exception e) {
-
+        mainLooper.post(() -> {
+            status("connection lost: " + e.getMessage());
+            disconnect();
+        });
     }
 
 
     private void connect() {
         UsbDevice device = null;
-        UsbManager usbManager = (UsbManager) this.getSystemService(Context.USB_SERVICE);
+        Log.d("deviceIdTesting", "connect3: "+Plants.device_id);
+
+        UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
         for (UsbDevice v : usbManager.getDeviceList().values())
             if (v.getDeviceId() ==
                     Plants.device_id)
@@ -345,7 +374,7 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
             connected = true;
             Toast.makeText(this, connected+"", Toast.LENGTH_SHORT).show();
 
-//            controlLines.start();
+            controlLines.start();
         } catch (Exception e) {
             Toast.makeText(this, "aa "+e.getMessage(), Toast.LENGTH_SHORT).show();
             status("connection failed: " + e.getMessage());
@@ -368,7 +397,8 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
             status("disconnected");
             disconnect();
         }
-        getBaseContext().unregisterReceiver(broadcastReceiver);
+//        getBaseContext().unregisterReceiver(broadcastReceiver);
         super.onPause();
     }
+
 }
