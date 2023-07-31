@@ -16,6 +16,7 @@ import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.method.ScrollingMovementMethod;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -55,7 +56,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
     private int deviceId, portNum, baudRate;
     private boolean withIoManager;
 
-    private final BroadcastReceiver broadcastReceiver;
+    private  BroadcastReceiver broadcastReceiver;
     private final Handler mainLooper;
     private TextView receiveText;
     private ControlLines controlLines;
@@ -109,7 +110,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
             status("disconnected");
             disconnect();
         }
-        getActivity().unregisterReceiver(broadcastReceiver);
+//        getActivity().unregisterReceiver(broadcastReceiver);
         super.onPause();
     }
 
@@ -176,6 +177,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
      */
     @Override
     public void onNewData(byte[] data) {
+        Log.d("appendingTesting", "onNewData: "+data);
         mainLooper.post(() -> {
             receive(data);
         });
@@ -193,11 +195,16 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
      * Serial + UI
      */
     private void connect() {
+        Log.d("deviceIdTesting", "connect: "+deviceId);
         UsbDevice device = null;
         UsbManager usbManager = (UsbManager) getActivity().getSystemService(Context.USB_SERVICE);
-        for(UsbDevice v : usbManager.getDeviceList().values())
+        for(UsbDevice v : usbManager.getDeviceList().values()){
+            Log.d("deviceIdTesting", "connect1: "+deviceId);
             if(v.getDeviceId() == deviceId)
                 device = v;
+
+        }
+
         if(device == null) {
             status("connection failed: device not found");
             return;
@@ -273,6 +280,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
             spn.append(HexDump.dumpHexString(data)).append("\n");
             spn.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.purple_700)), 0, spn.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             receiveText.append(spn);
+            Log.d("appendingTesting", "send: "+spn);
             usbSerialPort.write(data, WRITE_WAIT_MILLIS);
         } catch (Exception e) {
             onRunError(e);
@@ -287,6 +295,7 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
         try {
             byte[] buffer = new byte[8192];
             int len = usbSerialPort.read(buffer, READ_WAIT_MILLIS);
+            Log.d("appendingTesting", "read(): ");
             receive(Arrays.copyOf(buffer, len));
         } catch (IOException e) {
             // when using read with timeout, USB bulkTransfer returns -1 on timeout _and_ errors
@@ -302,12 +311,14 @@ public class TerminalFragment extends Fragment implements SerialInputOutputManag
         if(data.length > 0)
             spn.append(HexDump.dumpHexString(data)).append("\n");
         receiveText.append(spn);
+        Log.d("appendingTesting", "receive: "+spn);
     }
 
     public void status(String str) {
         SpannableStringBuilder spn = new SpannableStringBuilder(str+'\n');
         spn.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.teal_700)), 0, spn.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         receiveText.append(spn);
+        Log.d("appendingTesting", "status: "+spn);
     }
 
     class ControlLines {
