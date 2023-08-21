@@ -34,6 +34,47 @@ public class HexDump {
         return dumpHexString(array, 0, array.length);
     }
 
+    //    public static String dumpHexString(byte[] array, int offset, int length) {
+//        StringBuilder result = new StringBuilder();
+//
+//        byte[] line = new byte[8];
+//        int lineIndex = 0;
+//
+//        for (int i = offset; i < offset + length; i++) {
+//            if (lineIndex == line.length) {
+//                for (int j = 0; j < line.length; j++) {
+//                    if (line[j] > ' ' && line[j] < '~') {
+//                        result.append(new String(line, j, 1));
+//                    } else {
+//                        result.append(".");
+//                    }
+//                }
+//
+//                result.append("\n");
+//                lineIndex = 0;
+//            }
+//
+//            byte b = array[i];
+//            result.append(HEX_DIGITS[(b >>> 4) & 0x0F]);
+//            result.append(HEX_DIGITS[b & 0x0F]);
+//            result.append(" ");
+//
+//            line[lineIndex++] = b;
+//        }
+//
+//        for (int i = 0; i < (line.length - lineIndex); i++) {
+//            result.append("   ");
+//        }
+//        for (int i = 0; i < lineIndex; i++) {
+//            if (line[i] > ' ' && line[i] < '~') {
+//                result.append(new String(line, i, 1));
+//            } else {
+//                result.append(".");
+//            }
+//        }
+//
+//        return result.toString();
+//    }
     public static String dumpHexString(byte[] array, int offset, int length) {
         StringBuilder result = new StringBuilder();
 
@@ -45,9 +86,10 @@ public class HexDump {
                 for (int j = 0; j < line.length; j++) {
                     if (line[j] > ' ' && line[j] < '~') {
                         result.append(new String(line, j, 1));
-                    } else {
-                        result.append(".");
                     }
+//                    else {
+//                        result.append(".");
+//                    }
                 }
 
                 result.append("\n");
@@ -57,28 +99,51 @@ public class HexDump {
             byte b = array[i];
             result.append(HEX_DIGITS[(b >>> 4) & 0x0F]);
             result.append(HEX_DIGITS[b & 0x0F]);
-            result.append(" ");
+//            result.append(" ");
 
             line[lineIndex++] = b;
         }
 
-        for (int i = 0; i < (line.length - lineIndex); i++) {
-            result.append("   ");
-        }
-        for (int i = 0; i < lineIndex; i++) {
-            if (line[i] > ' ' && line[i] < '~') {
-                result.append(new String(line, i, 1));
-            } else {
-                result.append(".");
+//        for (int i = 0; i < (line.length - lineIndex); i++) {
+//            result.append("   ");
+//        }
+//        for (int i = 0; i < lineIndex; i++) {
+//            if (line[i] > ' ' && line[i] < '~') {
+//                result.append(new String(line, i, 1));
+//            } else {
+//                result.append(".");
+//            }
+//        }
+
+        return result.toString();
+    }
+
+    public static List<String> subFun(String data) {
+        String[] dataArray = data.split(" ");
+
+        ArrayList<String> resultArray = new ArrayList<>();
+        boolean startAdding = false;
+
+        for (String value : dataArray) {
+            if (value.equals("ff") && !startAdding) {
+                startAdding = true;
+            } else if (value.equals("fe") || value.equals("fa")) {
+                startAdding = false;
+            }
+
+            if (startAdding) {
+                resultArray.add(value);
             }
         }
 
-        return result.toString();
+        return resultArray;
+
     }
 
     public static String toHexString(byte b) {
         return toHexString(toByteArray(b));
     }
+
     /////
     public static List<String> parseHexPackage(byte[] data) {
         List<String> packets = new ArrayList<>();
