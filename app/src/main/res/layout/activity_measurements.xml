@@ -40,6 +40,55 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvFlowMeter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="@string/flow_meter"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <TextView
+                            android:id="@+id/tvQuantity"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:gravity="end"
+                            android:text="@string/quantity"
+                            android:textSize="@dimen/_12ssp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvLiterMin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="@string/liter_min"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <TextView
+                            android:id="@+id/tvLiter"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:gravity="start"
+                            android:text="@string/liter"
+                            android:textSize="@dimen/_12ssp" />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_9sdp"
                         android:gravity="center"
                         android:orientation="horizontal">
@@ -49,7 +98,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/flow_rate_main_water_line"
+                            android:text="@string/main_water"
                             android:textSize="@dimen/_12ssp" />
 
 
@@ -76,23 +125,124 @@
 
                     </LinearLayout>
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFlowRateFertilizer"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFlowRateQuantity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
+                        <TextView
+                            android:id="@+id/tvFertilizerN"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/fertilizerN"
+                            android:textSize="@dimen/_12ssp" />
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvFertilizerValues"
+
+                        <TextView
+                            android:id="@+id/tvFertilizerNFlowMeterValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFertilizerNQuantityValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_fertilizer_measurements"/>
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvFertilizerP"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/fertilizerP"
+                            android:textSize="@dimen/_12ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFertilizerPFlowMeterValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFertilizerPQuantityValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvFertilizerK"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/fertilizerK"
+                            android:textSize="@dimen/_12ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFertilizerKFlowMeterValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                        <TextView
+                            android:id="@+id/tvFertilizerKQuantityValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textSize="@dimen/_10ssp" />
+
+
+                    </LinearLayout>
+
 
 
                 </LinearLayout>
@@ -112,20 +262,20 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvTemperature"
+                            android:id="@+id/tvTemperatureInside"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/tvTemperature"
+                            android:text="@string/tvTemperatureInside"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
-                            android:id="@+id/tvTemperatureValue"
+                            android:id="@+id/tvTemperatureInsideValue"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
                             android:gravity="center"
-                            android:text="0"
+                            android:text="0 °C"
                             android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 
@@ -137,20 +287,20 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvHumidity"
+                            android:id="@+id/tvTemperatureOutside"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/tvHumidity"
+                            android:text="@string/tvTemperatureOutside"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
-                            android:id="@+id/tvHumidityValue"
+                            android:id="@+id/tvTemperatureOutsideValue"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
                             android:gravity="center"
-                            android:text="0"
+                            android:text="0 °C"
                             android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 
@@ -163,20 +313,46 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvAir"
+                            android:id="@+id/tvHumidityInside"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/tvAirValve"
+                            android:text="@string/tvHumidityInside"
                             android:textSize="@dimen/_12ssp" />
 
                         <TextView
-                            android:id="@+id/tvAirValve"
+                            android:id="@+id/tvHumidityInsideValue"
                             android:layout_width="@dimen/_45sdp"
                             android:layout_height="@dimen/_20sdp"
                             android:background="@drawable/button_bg"
                             android:gravity="center"
-                            android:text="0"
+                            android:text="0 %"
+                            android:textSize="@dimen/_10ssp" />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_9sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvHumidityOutside"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tvHumidityOutside"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <TextView
+                            android:id="@+id/tvHumidityOutsideValue"
+                            android:layout_width="@dimen/_45sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/button_bg"
+                            android:gravity="center"
+                            android:text="0 %"
                             android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 

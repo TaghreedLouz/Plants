@@ -32,8 +32,15 @@
             android:parentActivityName=".Activities.HomeActivity" />
         <activity
             android:name=".Activities.MeasurementsActivity"
-            android:exported="false"
-            android:parentActivityName=".Activities.HomeActivity" />
+            android:exported="true"
+           >
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
         <activity
             android:name=".Activities.AddIrrigationProgramActivity"
             android:exported="true"
@@ -56,14 +63,6 @@
         <activity
             android:name=".Activities.DataLoggerActivity"
             android:exported="true">
-
-            <intent-filter>
-                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
-                android:resource="@xml/device_filter" />
         </activity>
         <activity
             android:name=".Activities.HomeActivity"

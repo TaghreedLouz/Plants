@@ -28,7 +28,7 @@
     <string name="tc">TC</string>
     <string name="quantity_of_fertilizer">Quantity of fertilizer</string>
     <string name="fertilizer_type">Fertilizer type</string>
-    <string name="liter">liter</string>
+    <string name="liter">Liter</string>
 
 
     <string-array name="every">
@@ -53,14 +53,16 @@
     <string name="main_pump">Main Pump</string>
     <string name="fertilizer_pump">Fertilizer Pump</string>
     <string name="tvAirValve">Air Valve</string>
-    <string name="flow_rate_main_water_line">Flow Rate Main Water Line</string>
+    <string name="main_water">Main Water</string>
 
 
     <string name="irrigation_program">Irrigation Programs</string>
     <string name="crops_details">Crops Details</string>
-    <string name="tvTemperature">Temperature</string>
+    <string name="tvTemperatureInside">Inside GreenHouse Temperature</string>
+    <string name="tvTemperatureOutside">Outside GreenHouse Temperature</string>
     <string name="Celsius">°C</string>
-    <string name="tvHumidity">Humidity</string>
+    <string name="tvHumidityInside">Inside GreenHouse Humidity</string>
+    <string name="tvHumidityOutside">Outside GreenHouse Humidity</string>
     <string name="etHumidityHint">%</string>
     <string name="npk">NPK</string>
     <string name="tvTemperatureMin">Temperature Min</string>
@@ -75,8 +77,13 @@
     <string name="tvFertilizerValve3">Fertilizer Valve3</string>
     <string name="manual">manual</string>
     <string name="automatic">automatic</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="flow_meter">Flow Meter</string>
+    <string name="liter_min">Liter/Min</string>
+    <string name="fertilizerN">Fertilizer (N)</string>
+    <string name="fertilizerP">Fertilizer (P)</string>
+    <string name="fertilizerK">Fertilizer (K)</string>
+    <string name="tvTemperature">Temperature</string>
+    <string name="tvHumidity">Humidity</string>
 
 
 </resources>

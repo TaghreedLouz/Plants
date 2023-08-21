@@ -1,17 +1,11 @@
 package com.ucasti.plants.Activities;
 
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.Color;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.content.SharedPreferences;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbDeviceConnection;
 import android.hardware.usb.UsbManager;
@@ -20,7 +14,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.style.ForegroundColorSpan;
 import android.util.Log;
@@ -32,12 +25,8 @@ import com.hoho.android.usbserial.driver.UsbSerialDriver;
 import com.hoho.android.usbserial.driver.UsbSerialPort;
 import com.hoho.android.usbserial.driver.UsbSerialProber;
 import com.hoho.android.usbserial.util.SerialInputOutputManager;
-import com.ucasti.plants.Adapters.MeasurementsValuesAdapter;
-import com.ucasti.plants.Adapters.FlowRateFertilizerAdapter;
-import com.ucasti.plants.Adapters.FlowRateQuantityAdapter;
 import com.ucasti.plants.BuildConfig;
 import com.ucasti.plants.Database.Fertilizer;
-import com.ucasti.plants.Fragments.TerminalFragment;
 import com.ucasti.plants.R;
 import com.ucasti.plants.Utilities.BaseActivity;
 import com.ucasti.plants.Utilities.CustomProber;
@@ -54,30 +43,22 @@ import java.util.List;
 public class MeasurementsActivity extends BaseActivity implements SerialInputOutputManager.Listener {
     private enum UsbPermission {Unknown, Requested, Granted, Denied}
 
-    FlowRateQuantityAdapter flowRateQuantityAdapter;
-    MeasurementsValuesAdapter fertilizerValuesAdapter;
-    FlowRateFertilizerAdapter flowRateFertilizerAdapter;
     ActivityMeasurementsBinding binding;
 
-    ArrayList<Fertilizer> fertilizerValuesList;
-    ArrayList<Fertilizer> flowRateQuantityList;
-    ArrayList<Fertilizer> flowRateFertilizerList;
-
-    private static final int READ_WAIT_MILLIS = 2000;
     private boolean connected = false;
 
     private UsbSerialPort usbSerialPort;
     private ControlLines controlLines;
     private SerialInputOutputManager usbIoManager;
     private Handler mainLooper;
-    private boolean withIoManager;
     private static final String INTENT_ACTION_GRANT_USB = BuildConfig.APPLICATION_ID + ".GRANT_USB";
 
-    UsbDevice device;
     private int portNum = 0;
     private UsbPermission usbPermission = UsbPermission.Unknown;
     private BroadcastReceiver broadcastReceiver;
 
+    SharedPreferences sp;
+    SharedPreferences.Editor editor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -106,8 +87,11 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 //        backArrow.setColorFilter(getResources().getColor(R.color.green), PorterDuff.Mode.SRC_ATOP);
 //        getSupportActionBar().setHomeAsUpIndicator(backArrow);
 
-
         setContentView(binding.getRoot());
+
+        sp = getSharedPreferences("settingShared", MODE_PRIVATE);
+        editor = sp.edit();
+
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -120,67 +104,13 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         };
         mainLooper = new Handler(Looper.getMainLooper());
 
-        fertilizerValuesList = new ArrayList<>();
-        flowRateQuantityList = new ArrayList<>();
-        flowRateFertilizerList = new ArrayList<>();
-
-        fertilizerValuesList.add(new Fertilizer("fertilizer 1", "22", 1));
-        fertilizerValuesList.add(new Fertilizer("fertilizer 2", "33 ", 1));
-        fertilizerValuesList.add(new Fertilizer("fertilizer 3", "51 ", 1));
-
-        flowRateQuantityList.add(new Fertilizer("Quantity 1", "22", 1));
-        flowRateQuantityList.add(new Fertilizer("Quantity 2", "33", 1));
-
-//        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 1","56",1));
-//        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 2","35",1));
-//        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 3","20",1));
-//        flowRateFertilizerList.add(new Fertilizer("flowRateFertilizer 4","48",1));
-
-        fertilizerValuesAdapter = new MeasurementsValuesAdapter(fertilizerValuesList);
-        binding.rvFertilizerValues.setAdapter(fertilizerValuesAdapter);
-        binding.rvFertilizerValues.setLayoutManager(new LinearLayoutManager(MeasurementsActivity.this, RecyclerView.VERTICAL, false));
-
-        flowRateQuantityAdapter = new FlowRateQuantityAdapter(flowRateQuantityList);
-        binding.rvFlowRateQuantity.setAdapter(flowRateQuantityAdapter);
-        binding.rvFlowRateQuantity.setLayoutManager(new LinearLayoutManager(MeasurementsActivity.this, RecyclerView.VERTICAL, false));
-
-//        flowRateFertilizerAdapter = new FlowRateFertilizerAdapter(flowRateFertilizerList);
-//        binding.rvFlowRateFertilizer.setAdapter(flowRateFertilizerAdapter);
-//        binding.rvFlowRateFertilizer.setLayoutManager(new LinearLayoutManager(MeasurementsActivity.this, RecyclerView.VERTICAL, false));
-
-
-//            read();
-
         controlLines = new ControlLines();
 
-//        binding.tvTemperature.setOnClickListener(v -> read());
-        if(withIoManager) {
-//            receiveBtn.setVisibility(View.GONE);
-        } else {
-            binding.tvTemperature.setOnClickListener(v -> read());
-        }
-    }
-
-    private void read() {
-        if (!connected) {
-            Toast.makeText(this, "not connected", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        try {
-            byte[] buffer = new byte[8192];
-            int len = usbSerialPort.read(buffer, READ_WAIT_MILLIS);
-            receive(Arrays.copyOf(buffer, len));
-        } catch (IOException e) {
-            // when using read with timeout, USB bulkTransfer returns -1 on timeout _and_ errors
-            // like connection loss, so there is typically no exception thrown here on error
-            status("connection lost: " + e.getMessage());
-            disconnect();
-        }
     }
 
     private void disconnect() {
         connected = false;
-         controlLines.stop();
+        controlLines.stop();
         if (usbIoManager != null) {
             usbIoManager.setListener(null);
             usbIoManager.stop();
@@ -196,24 +126,122 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
     public void status(String str) {
         SpannableStringBuilder spn = new SpannableStringBuilder(str + '\n');
         spn.setSpan(new ForegroundColorSpan(getResources().getColor(R.color.teal_700)), 0, spn.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        binding.tvPH.setText(spn);
+//        binding.tvPH.setText(spn);
+        Toast.makeText(this, spn, Toast.LENGTH_SHORT).show();
     }
+
+    String lastResult = "";
 
     private void receive(byte[] data) {
         SpannableStringBuilder spn = new SpannableStringBuilder();
-        spn.append("receive " + data.length + " bytes\n");
-        Log.d("myAppendingTesting", "receive: ");
+//        spn.append("receive " + data.length + " bytes\n");
+        Log.d("myAppendingTesting", "receive: " + data.length);
         if (data.length > 0) {
 //            List<String> packets = HexDump.parseHexPackage(data);
 //            binding.tvTemperatureValue.setText(packets.get(0));
 //            binding.tvHumidityValue.setText(packets.get(1));
-            spn.append(HexDump.dumpHexString(data)).append("\n");
-            binding.tvTc.append(spn);
+
+            for (int i = 0; i < data.length; i++) {
+                lastResult += String.format("%02X ", data[i]);
+//              spn.append(HexDump.dumpHexString(data));
+            }
+
+            Log.d("lastResultc", lastResult);
+
+            lastResult = removeSpaces(lastResult);
+
+            // قم بتقسيم النص إلى كل حرفين معًا
+            String[] splitText = splitTextIntoPairs(lastResult);
+
+            // أعرض المصفوفة النصية في TextView
+            StringBuilder result = new StringBuilder();
+            for (String pair : splitText) {
+                result.append(pair).append(" ");
+            }
+
+//            Log.d("arwaTest", splitText.length + " len ");
+//
+//            for (int i = 0; i < splitText.length; i++) {
+//                Log.d("arwaTest", splitText[i] + " index = " + i);
+//            }
+
+//            binding.tvNPK.setText(result.toString());
+
+            int[] decimalArray = hexArrayToDecimal(splitText);
+            for (int i = 0; i < decimalArray.length; i++) {
+                Log.d("arwaTesth", decimalArray[i] + " index = " + i);
+            }
+
+            if (decimalArray.length >= 21) {
+//                binding.tvTc.setText(lastResult + " , " + lastResult.length());
+                binding.tvFlowRateMainWaterLineValue.setText(String.valueOf(decimalArray[2]));
+                binding.tvFlowRateMainWaterLineLiter.setText(String.valueOf(decimalArray[3]));
+                binding.tvFertilizerNFlowMeterValue.setText(String.valueOf(decimalArray[4]));
+                binding.tvFertilizerNQuantityValue.setText(String.valueOf(decimalArray[5]));
+                binding.tvFertilizerPFlowMeterValue.setText(String.valueOf(decimalArray[6]));
+                binding.tvFertilizerPQuantityValue.setText(String.valueOf(decimalArray[7]));
+                binding.tvFertilizerKFlowMeterValue.setText(String.valueOf(decimalArray[8]));
+                binding.tvFertilizerKQuantityValue.setText(String.valueOf(decimalArray[9]));
+                binding.tvTemperatureInsideValue.setText(String.valueOf(decimalArray[10]));
+                binding.tvTemperatureOutsideValue.setText(String.valueOf(decimalArray[11]));
+                binding.tvHumidityInsideValue.setText(String.valueOf(decimalArray[12]));
+                binding.tvHumidityOutsideValue.setText(String.valueOf(decimalArray[13]));
+                binding.tvPHValue.setText(String.valueOf(decimalArray[14]));
+                binding.tvTcValue.setText(String.valueOf(decimalArray[15]));
+                binding.tvNValue.setText(String.valueOf(decimalArray[16]));
+                binding.tvPValue.setText(String.valueOf(decimalArray[17]));
+                binding.tvKValue.setText(String.valueOf(decimalArray[18]));
+                lastResult = "";
+            }
+
+
         } else {
             Toast.makeText(this, "no data", Toast.LENGTH_SHORT).show();
         }
 //            spn.append(HexDump.dumpHexString(data)).append("\n");
-        binding.tvTc.append(spn);
+//        binding.tvTc.append(spn);
+    }
+
+
+    public static int[] hexArrayToDecimal(String[] hexArray) {
+        int[] decimalArray = new int[hexArray.length];
+
+        for (int i = 0; i < hexArray.length; i++) {
+            String hexValue = hexArray[i];
+            int decimalValue = 0;
+
+            for (int j = 0; j < hexValue.length(); j++) {
+                char hexChar = hexValue.charAt(j);
+                int digit = Character.digit(hexChar, 16);
+                decimalValue = decimalValue * 16 + digit;
+            }
+
+            decimalArray[i] = decimalValue;
+        }
+
+        return decimalArray;
+    }
+
+    public String removeSpaces(String input) {
+        return input.replaceAll(" ", "");
+    }
+
+    public String[] splitTextIntoPairs(String input) {
+
+        int length = input.length();
+        int pairCount = (length + 1) / 2; // عدد الأزواج الناتجة
+
+        // إنشاء المصفوفة النصية لتخزين الأزواج
+        String[] pairs = new String[pairCount];
+
+        // قسّم النص إلى أزواج
+        for (int i = 0; i < pairCount; i++) {
+            int start = i * 2;
+            int end = Math.min(start + 2, length);
+            pairs[i] = input.substring(start, end);
+        }
+
+        return pairs;
     }
 
     class ControlLines {
@@ -224,48 +252,12 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         ControlLines() {
             runnable = this::run; // w/o explicit Runnable, a new lambda would be created on each postDelayed, which would not be found again by removeCallbacks
         }
-//        private final ToggleButton rtsBtn, ctsBtn, dtrBtn, dsrBtn, cdBtn, riBtn;
-
-//        ControlLines(View view) {
-//            runnable = this::run; // w/o explicit Runnable, a new lambda would be created on each postDelayed, which would not be found again by removeCallbacks
-//
-//            rtsBtn = view.findViewById(R.id.controlLineRts);
-//            ctsBtn = view.findViewById(R.id.controlLineCts);
-//            dtrBtn = view.findViewById(R.id.controlLineDtr);
-//            dsrBtn = view.findViewById(R.id.controlLineDsr);
-//            cdBtn = view.findViewById(R.id.controlLineCd);
-//            riBtn = view.findViewById(R.id.controlLineRi);
-//            rtsBtn.setOnClickListener(this::toggle);
-//            dtrBtn.setOnClickListener(this::toggle);
-//        }
-
-        private void toggle(View v) {
-            ToggleButton btn = (ToggleButton) v;
-            if (!connected) {
-                btn.setChecked(!btn.isChecked());
-                Toast.makeText(getBaseContext(), "not connected", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String ctrl = "";
-//            try {
-//                if (btn.equals(rtsBtn)) { ctrl = "RTS"; usbSerialPort.setRTS(btn.isChecked()); }
-//                if (btn.equals(dtrBtn)) { ctrl = "DTR"; usbSerialPort.setDTR(btn.isChecked()); }
-//            } catch (IOException e) {
-//                status("set" + ctrl + "() failed: " + e.getMessage());
-//            }
-        }
 
         private void run() {
             if (!connected)
                 return;
             try {
                 EnumSet<UsbSerialPort.ControlLine> controlLines = usbSerialPort.getControlLines();
-//                rtsBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.RTS));
-//                ctsBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.CTS));
-//                dtrBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.DTR));
-//                dsrBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.DSR));
-//                cdBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.CD));
-//                riBtn.setChecked(controlLines.contains(UsbSerialPort.ControlLine.RI));
                 mainLooper.postDelayed(runnable, refreshInterval);
             } catch (IOException e) {
                 status("getControlLines() failed: " + e.getMessage() + " -> stopped control line refresh");
@@ -277,12 +269,6 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
                 return;
             try {
                 EnumSet<UsbSerialPort.ControlLine> controlLines = usbSerialPort.getSupportedControlLines();
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.RTS)) rtsBtn.setVisibility(View.INVISIBLE);
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.CTS)) ctsBtn.setVisibility(View.INVISIBLE);
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.DTR)) dtrBtn.setVisibility(View.INVISIBLE);
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.DSR)) dsrBtn.setVisibility(View.INVISIBLE);
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.CD))   cdBtn.setVisibility(View.INVISIBLE);
-//                if (!controlLines.contains(UsbSerialPort.ControlLine.RI))   riBtn.setVisibility(View.INVISIBLE);
                 run();
             } catch (IOException e) {
                 Toast.makeText(MeasurementsActivity.this, "getSupportedControlLines() failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -291,22 +277,12 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
         void stop() {
             mainLooper.removeCallbacks(runnable);
-//            rtsBtn.setChecked(false);
-//            ctsBtn.setChecked(false);
-//            dtrBtn.setChecked(false);
-//            dsrBtn.setChecked(false);
-//            cdBtn.setChecked(false);
-//            riBtn.setChecked(false);
         }
     }
 
-    // TODO: 7/31/2023 the problem is in this method and could be from the reciver  
     @Override
     public void onNewData(byte[] data) {
-        Log.d("myAppendingTesting", "onNewData: ");
-
-//        read();
-//        Toast.makeText(this, "new data here", Toast.LENGTH_SHORT).show();
+        Log.d("myAppendingTesting", "onNewData: " + data.length);
         mainLooper.post(() -> {
             receive(data);
         });
@@ -314,16 +290,17 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
     @Override
     public void onRunError(Exception e) {
+        Log.d("myAppendingTesting", "onRunError: ");
         mainLooper.post(() -> {
             status("connection lost: " + e.getMessage());
-            disconnect();
+//            disconnect();
         });
     }
 
 
     private void connect() {
         UsbDevice device = null;
-        Log.d("deviceIdTesting", "connect3: "+Plants.device_id);
+        Log.d("deviceIdTesting", "connect3: " + Plants.device_id);
 
         UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
         for (UsbDevice v : usbManager.getDeviceList().values())
@@ -365,18 +342,17 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
         try {
             usbSerialPort.open(usbConnection);
-            usbSerialPort.setParameters(57600, 8, 1, UsbSerialPort.PARITY_NONE);
-            if (withIoManager) {
+            usbSerialPort.setParameters(19200, 8, 1, UsbSerialPort.PARITY_NONE);
+            // TODO: 8/2/2023 Change the true and return ot to withIoManager
+            if (Plants.withIoManager) {
                 usbIoManager = new SerialInputOutputManager(usbSerialPort, this);
                 usbIoManager.start();
             }
             status("connected");
             connected = true;
-            Toast.makeText(this, connected+"", Toast.LENGTH_SHORT).show();
 
             controlLines.start();
         } catch (Exception e) {
-            Toast.makeText(this, "aa "+e.getMessage(), Toast.LENGTH_SHORT).show();
             status("connection failed: " + e.getMessage());
             disconnect();
         }
@@ -387,13 +363,13 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
         super.onResume();
         getBaseContext().registerReceiver(broadcastReceiver, new IntentFilter(INTENT_ACTION_GRANT_USB));
 
-        if(usbPermission == UsbPermission.Unknown || usbPermission == UsbPermission.Granted)
+        if (usbPermission == UsbPermission.Unknown || usbPermission == UsbPermission.Granted)
             mainLooper.post(this::connect);
     }
 
     @Override
     public void onPause() {
-        if(connected) {
+        if (connected) {
             status("disconnected");
             disconnect();
         }
