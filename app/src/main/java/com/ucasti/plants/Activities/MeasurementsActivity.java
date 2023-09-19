@@ -134,16 +134,11 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
 
     private void receive(byte[] data) {
         SpannableStringBuilder spn = new SpannableStringBuilder();
-//        spn.append("receive " + data.length + " bytes\n");
         Log.d("myAppendingTesting", "receive: " + data.length);
         if (data.length > 0) {
-//            List<String> packets = HexDump.parseHexPackage(data);
-//            binding.tvTemperatureValue.setText(packets.get(0));
-//            binding.tvHumidityValue.setText(packets.get(1));
 
             for (int i = 0; i < data.length; i++) {
                 lastResult += String.format("%02X ", data[i]);
-//              spn.append(HexDump.dumpHexString(data));
             }
 
             Log.d("lastResultc", lastResult);
@@ -153,44 +148,39 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
             // قم بتقسيم النص إلى كل حرفين معًا
             String[] splitText = splitTextIntoPairs(lastResult);
 
-            // أعرض المصفوفة النصية في TextView
-            StringBuilder result = new StringBuilder();
-            for (String pair : splitText) {
-                result.append(pair).append(" ");
+            if (splitText.length == 22) {
+                String a1 = splitText[3];
+                String a2 = splitText[4];
+                if (a2.charAt(0) == '0') {
+                    a1 = a1.concat(String.valueOf(a2.charAt(1)));
+                    splitText[3] = a1;
+                }
             }
-
-//            Log.d("arwaTest", splitText.length + " len ");
-//
-//            for (int i = 0; i < splitText.length; i++) {
-//                Log.d("arwaTest", splitText[i] + " index = " + i);
-//            }
-
-//            binding.tvNPK.setText(result.toString());
 
             int[] decimalArray = hexArrayToDecimal(splitText);
-            for (int i = 0; i < decimalArray.length; i++) {
-                Log.d("arwaTesth", decimalArray[i] + " index = " + i);
-            }
 
-            if (decimalArray.length >= 21) {
-//                binding.tvTc.setText(lastResult + " , " + lastResult.length());
+//            for (int i = 0; i < decimalArray.length; i++) {
+//                Log.d("arwaTest", decimalArray[i] + " index = " + i);
+//            }
+
+            if (splitText.length == 22) {
                 binding.tvFlowRateMainWaterLineValue.setText(String.valueOf(decimalArray[2]));
                 binding.tvFlowRateMainWaterLineLiter.setText(String.valueOf(decimalArray[3]));
-                binding.tvFertilizerNFlowMeterValue.setText(String.valueOf(decimalArray[4]));
-                binding.tvFertilizerNQuantityValue.setText(String.valueOf(decimalArray[5]));
-                binding.tvFertilizerPFlowMeterValue.setText(String.valueOf(decimalArray[6]));
-                binding.tvFertilizerPQuantityValue.setText(String.valueOf(decimalArray[7]));
-                binding.tvFertilizerKFlowMeterValue.setText(String.valueOf(decimalArray[8]));
-                binding.tvFertilizerKQuantityValue.setText(String.valueOf(decimalArray[9]));
-                binding.tvTemperatureInsideValue.setText(String.valueOf(decimalArray[10]));
-                binding.tvTemperatureOutsideValue.setText(String.valueOf(decimalArray[11]));
-                binding.tvHumidityInsideValue.setText(String.valueOf(decimalArray[12]));
-                binding.tvHumidityOutsideValue.setText(String.valueOf(decimalArray[13]));
-                binding.tvPHValue.setText(String.valueOf(decimalArray[14]));
-                binding.tvTcValue.setText(String.valueOf(decimalArray[15]));
-                binding.tvNValue.setText(String.valueOf(decimalArray[16]));
-                binding.tvPValue.setText(String.valueOf(decimalArray[17]));
-                binding.tvKValue.setText(String.valueOf(decimalArray[18]));
+                binding.tvFertilizerNFlowMeterValue.setText(String.valueOf(decimalArray[5]));
+                binding.tvFertilizerNQuantityValue.setText(String.valueOf(decimalArray[6]));
+                binding.tvFertilizerPFlowMeterValue.setText(String.valueOf(decimalArray[7]));
+                binding.tvFertilizerPQuantityValue.setText(String.valueOf(decimalArray[8]));
+                binding.tvFertilizerKFlowMeterValue.setText(String.valueOf(decimalArray[9]));
+                binding.tvFertilizerKQuantityValue.setText(String.valueOf(decimalArray[10]));
+                binding.tvTemperatureInsideValue.setText(String.valueOf(decimalArray[11]));
+                binding.tvTemperatureOutsideValue.setText(String.valueOf(decimalArray[12]));
+                binding.tvHumidityInsideValue.setText(String.valueOf(decimalArray[13]));
+                binding.tvHumidityOutsideValue.setText(String.valueOf(decimalArray[14]));
+                binding.tvPHValue.setText(String.valueOf(decimalArray[15]));
+                binding.tvTcValue.setText(String.valueOf(decimalArray[16]));
+                binding.tvNValue.setText(String.valueOf(decimalArray[17]));
+                binding.tvPValue.setText(String.valueOf(decimalArray[18]));
+                binding.tvKValue.setText(String.valueOf(decimalArray[19]));
                 lastResult = "";
             }
 
@@ -227,7 +217,6 @@ public class MeasurementsActivity extends BaseActivity implements SerialInputOut
     }
 
     public String[] splitTextIntoPairs(String input) {
-
         int length = input.length();
         int pairCount = (length + 1) / 2; // عدد الأزواج الناتجة
 
