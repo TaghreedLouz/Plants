@@ -22,7 +22,7 @@ public class InfoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityInfoBinding.inflate(getLayoutInflater());
 
-        // Make ActionBar transparent
+//         Make ActionBar transparent
 //        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#FFE4FBC9")));
 //        SpannableString s = new SpannableString(getString(R.string.information));
 //        s.setSpan(new ForegroundColorSpan(Color.parseColor("#3F9342")), 0, s.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
