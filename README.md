@@ -21,10 +21,10 @@ Built at the UCAS Technology Incubator (UCAS-TI), Gaza, 2023.
   - start and end date and time;
   - number of days and irrigation cycle;
   - water quantity;
-  - target temperature, humidity, pH and EC;
+  - target temperature, humidity and pH;
   - a list of fertilizers with their quantities.
-- **Pump and valve control (Settings):** in the manual tab, switches turn the main pump, the fertilizer pump, the air valve and three fertilizer valves on and off over serial. The automatic tab locks these switches.
-- **Data logger:** lists the connected USB devices and opens a serial terminal to send and receive raw data.
+- **Pump and valve control:** switches send serial commands to turn the main pump, the fertilizer pump, the air valve and three fertilizer valves on and off.
+- **Data logger:** detects connected USB devices and opens a serial terminal for direct communication with the controller board.
 - **Time and date** setup.
 - Arabic and English.
 
@@ -42,8 +42,8 @@ Built at the UCAS Technology Incubator (UCAS-TI), Gaza, 2023.
 
 ```text
 app/src/main/java/com/ucasti/plants/
-├── Activities/   # home, measurements, irrigation programs, time and date, settings (pump control), data logger
-├── Fragments/    # devices, serial terminal, program wizard, manual/automatic control tabs
+├── Activities/   # home, measurements, irrigation programs, time and date, settings (pump and valve control), data logger
+├── Fragments/    # devices, serial terminal, program wizard, pump and valve control
 ├── Database/     # Room entities, DAOs, repository, ViewModel
 ├── Adapters/
 ├── Listeneres/
